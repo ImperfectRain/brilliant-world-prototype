@@ -1,0 +1,37 @@
+{
+  "corpus_version": "2026-09-01-integration-pass",
+  "start_here": [
+    "PROJECT_DOCUMENT_MAP.md",
+    "DESIGN_CONSTITUTION.md",
+    "IMPLEMENTATION_ROADMAP.md",
+    "AGENT_WORKFLOW.md"
+  ],
+  "canonical_subsystems": [
+    "SIMULATION_ONTOLOGY.md",
+    "ACTION_SYSTEM.md",
+    "COMBAT_AND_TIME_MODEL.md",
+    "EPISTEMIC_MODEL.md",
+    "SIMULATION_LOD.md",
+    "ECONOMY_AND_RESOURCE_CIRCULATION.md",
+    "CHARACTER_TRAJECTORY_AND_REPLAYABILITY.md",
+    "LONG_TERM_PROGRESSION_AND_ENDGAME.md",
+    "WORLD_CONTINUITY_AND_SUCCESSION.md",
+    "PROCEDURAL_VARIANCE_CONTRACT.md",
+    "PROCEDURAL_PLACES_AND_SETTLEMENTS.md",
+    "KNOWLEDGE_UI.md",
+    "LONGITUDINAL_SIMULATION_TESTS.md",
+    "THESIS_PROTOTYPE.md"
+  ],
+  "overview": [
+    "Standalone_Systemic_RPG_Draft_Design_Bible.md",
+    "PROJECT_FLOWCHART.md"
+  ],
+  "research": [
+    "REPLAYABILITY_LONGEVITY_DESIGN_AUDIT.md",
+    "BQ_TO_STANDALONE_LESSONS.md"
+  ],
+  "archive": [
+    "standalone_rpg_design_thread_transcript.md"
+  ],
+  "audit": "INTERCONNECTION_AUDIT.md"
+}
