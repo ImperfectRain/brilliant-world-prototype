@@ -1,0 +1,61 @@
+[
+  {
+    "id": "BWb-0010",
+    "title": "Local action-time design probe",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0030"
+    ],
+    "scope": "Resolve the prototype's action duration, player input, NPC concurrent actions, interruption and time advancement in one small probe; record the accepted rules.",
+    "out_of_scope": "Final timing numbers, animation timing and complete combat design.",
+    "acceptance": "A fixture explains ordering for simultaneous actions and interruption and records the rule chosen in the timing contract.",
+    "sources": [
+      "../COMBAT_AND_TIME_MODEL.md"
+    ]
+  },
+  {
+    "id": "BWb-0020",
+    "title": "Visible Missing Seal playtest",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0010"
+    ],
+    "scope": "Launch the graphical fixture on a desktop and collect one observed playthrough about which information came from whom.",
+    "out_of_scope": "Proof of emergence or approval of the final UI.",
+    "acceptance": "Record Godot version, steps, outcome and confusion points. A failed legibility observation remains evidence alongside a tracked follow-up if needed.",
+    "sources": [
+      "../KNOWLEDGE_UI.md"
+    ]
+  },
+  {
+    "id": "BWb-0030",
+    "title": "Visible thesis playtest protocol",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0380",
+      "BWa-0390"
+    ],
+    "scope": "Define a repeatable unscripted desktop playtest, cover at least two seeds and capture observations and controls.",
+    "out_of_scope": "Playtesting the full late game and broad balance.",
+    "acceptance": "Run the checklist once as a dry run; it distinguishes a correctly guessed outcome from a player explaining what changed and why.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md"
+    ]
+  },
+  {
+    "id": "BWb-0040",
+    "title": "NPC-generated Missing Seal probe",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0070",
+      "BWa-0160"
+    ],
+    "scope": "Replace the fixed opening in one local fixture with a bounded NPC transfer and accusation using Core actions and actor-specific knowledge. Play it in the existing UI.",
+    "out_of_scope": "The full regional economy, reusable NPC planner, second investigation route and formal thesis acceptance.",
+    "acceptance": "A seed and no-player run reproduce the transfer and accusation from action inputs. Alter the actor's available information and show the outcome changes without editing the case script.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md",
+      "../EPISTEMIC_MODEL.md"
+    ]
+  }
+]

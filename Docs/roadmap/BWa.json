@@ -1,0 +1,617 @@
+[
+  {
+    "id": "BWa-0010",
+    "title": "The Missing Seal fixture",
+    "status": "done",
+    "depends_on": [],
+    "scope": "Deliver the fixed-opening investigation in SimLab and Godot with intervention and inaction outcomes.",
+    "out_of_scope": "Autonomous case generation and production saves.",
+    "acceptance": "Both terminal outcomes, deterministic fixture specs across 12 seeds, and a Godot headless interaction run pass.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md"
+    ],
+    "evidence": [
+      "https://github.com/ImperfectRain/brilliant-world-prototype/commit/3872e12be546786b5d0c5eb69fda3691bac916f6",
+      "https://github.com/ImperfectRain/brilliant-world-prototype/actions/runs/46953705564"
+    ]
+  },
+  {
+    "id": "BWa-0020",
+    "title": "Stable world and entity identity",
+    "status": "planned",
+    "depends_on": [],
+    "scope": "Introduce deterministic world-scoped IDs for actors, places, items and events; apply them to the existing fixture.",
+    "out_of_scope": "A generalized entity store or world generation.",
+    "acceptance": "Two fresh runs allocate the same IDs for the same inputs; IDs stay distinct across entities and continuation.",
+    "sources": [
+      "../SIMULATION_ONTOLOGY.md"
+    ],
+    "legacy": "S00"
+  },
+  {
+    "id": "BWa-0030",
+    "title": "Simulation clock and random streams",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0020"
+    ],
+    "scope": "Own integer simulation time in Core and introduce independent seeded random streams with serializable positions.",
+    "out_of_scope": "Final combat timing, calendar presentation and procedural content.",
+    "acceptance": "Reload restores time and stream positions; consuming one stream leaves the others unchanged.",
+    "sources": [
+      "../COMBAT_AND_TIME_MODEL.md"
+    ],
+    "legacy": "S00"
+  },
+  {
+    "id": "BWa-0040",
+    "title": "Causal event envelope",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0020",
+      "BWa-0030"
+    ],
+    "scope": "Record typed event kinds, subject IDs, simulation time and causal references; migrate the fixture trace.",
+    "out_of_scope": "Generic event sourcing and a player journal redesign.",
+    "acceptance": "Fixture events resolve valid subjects and causes; zero changes follow a rejected action.",
+    "sources": [
+      "../ACTION_SYSTEM.md"
+    ],
+    "legacy": "S00"
+  },
+  {
+    "id": "BWa-0050",
+    "title": "World snapshot and replay",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0030",
+      "BWa-0040"
+    ],
+    "scope": "Write versioned Core snapshots and record authoritative inputs. Provide first-divergence output and preserve the version-one fixture replay through a compatibility case.",
+    "out_of_scope": "Save-slot UI, long-history compaction and cloud sync.",
+    "acceptance": "Continue a restored snapshot and a fresh replay with identical input; compare world state, IDs and event order; reject an invalid snapshot without mutating the running world.",
+    "sources": [
+      "../SIMULATION_ONTOLOGY.md"
+    ],
+    "legacy": "S00"
+  },
+  {
+    "id": "BWa-0060",
+    "title": "Minimal world entities",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0050"
+    ],
+    "scope": "Represent named actors, unique items, places, a settlement and an institution with explicit locations and ownership; add additional entity types where the first economic fixture uses them.",
+    "out_of_scope": "Complete ontology, cultures and data-driven character generation.",
+    "acceptance": "Round-trip a tiny world and verify entity identity, relationships and ownership, including two items of one definition.",
+    "sources": [
+      "../SIMULATION_ONTOLOGY.md"
+    ],
+    "legacy": "S01"
+  },
+  {
+    "id": "BWa-0070",
+    "title": "Shared action resolution",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0060"
+    ],
+    "scope": "Use one authoritative attempt, validation and effect path for actors. Start with wait, movement and item transfer as concrete actions.",
+    "out_of_scope": "A data-driven action DSL, universal planner and combat catalog.",
+    "acceptance": "Run successful and rejected actions for both player and NPC IDs; compare state, cost and event consequences.",
+    "sources": [
+      "../ACTION_SYSTEM.md"
+    ]
+  },
+  {
+    "id": "BWa-0080",
+    "title": "Regional reachability and travel",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0070"
+    ],
+    "scope": "Build a small regional node graph with settlements, terrain costs and routes. Use movement and travel to enforce access.",
+    "out_of_scope": "Procedural maps, pathfinding at world scale and transport fleets.",
+    "acceptance": "Closing an edge deterministically changes route/time and prevents a remote action when the only route is closed.",
+    "sources": [
+      "../IMPLEMENTATION_ROADMAP.md"
+    ],
+    "legacy": "S02"
+  },
+  {
+    "id": "BWa-0090",
+    "title": "Settlement commodity stocks",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0060"
+    ],
+    "scope": "Track fungible quantities and transfers separately from unique items, with source and destination provenance.",
+    "out_of_scope": "Price formation, banks and market UI.",
+    "acceptance": "A transfer conserves stock, rejects insufficient quantities and leaves its origin inspectable.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
+    ],
+    "legacy": "S04"
+  },
+  {
+    "id": "BWa-0100",
+    "title": "Resource deposits and extraction",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0080",
+      "BWa-0090"
+    ],
+    "scope": "Place timber, copper and tin deposits in the test region; add bounded extraction into authoritative stocks.",
+    "out_of_scope": "A general geology generator and renewable resource models.",
+    "acceptance": "A reachable deposit loses reserves as the destination gains stock, including declared waste. An unreachable source yields zero.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
+    ],
+    "legacy": "S03"
+  },
+  {
+    "id": "BWa-0110",
+    "title": "Economic cohorts",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0100"
+    ],
+    "scope": "Represent aggregate workers, capability and access for a few occupations in the supply fixture.",
+    "out_of_scope": "Full demographics, employment markets and personal schedules.",
+    "acceptance": "Changing available tools, access or workers changes reproducible output without free production.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
+    ],
+    "legacy": "S05"
+  },
+  {
+    "id": "BWa-0120",
+    "title": "Production chains and demand",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0110"
+    ],
+    "scope": "Model the timber/fuel and copper/tin/bronze chain, plus explicit consumption or loss.",
+    "out_of_scope": "Recipe breadth, dynamic prices and player crafting UI.",
+    "acceptance": "Remove tin or fuel and bronze output stalls; stocks reconcile against inputs, outputs and sinks.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
+    ],
+    "legacy": "S06"
+  },
+  {
+    "id": "BWa-0130",
+    "title": "Economic resolution transitions",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0120"
+    ],
+    "scope": "Move a worker or stock contribution across settlement, cohort and actor resolution with conserved representation.",
+    "out_of_scope": "Full-fidelity background towns and non-economic promotion rules.",
+    "acceptance": "Promote and demote mid-work; population, stock, unique items, production, consumption, wages and experience reconcile wherever modeled.",
+    "sources": [
+      "../SIMULATION_LOD.md"
+    ],
+    "legacy": "S07"
+  },
+  {
+    "id": "BWa-0140",
+    "title": "Trade and shipments",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0080",
+      "BWa-0120",
+      "BWa-0130"
+    ],
+    "scope": "Move actual surplus to a deficit over viable routes with departure, delay, arrival and loss.",
+    "out_of_scope": "A global market, all-purpose pricing and graphical caravans.",
+    "acceptance": "A tin-dependent town receives dispatched tin after arrival. Route failure interrupts future supply and affects bronze.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
+    ],
+    "legacy": "S08"
+  },
+  {
+    "id": "BWa-0150",
+    "title": "Ownership and institutional access",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0140"
+    ],
+    "scope": "Give resources/routes a controller and enforce one policy or relationship that changes access and trade.",
+    "out_of_scope": "General politics, law and diplomacy.",
+    "acceptance": "Changing policy changes delivered supply through a blocked/redirected action; no direct stock or price rewrite is needed.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
+    ],
+    "legacy": "S09"
+  },
+  {
+    "id": "BWa-0160",
+    "title": "Actor-specific knowledge",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0040",
+      "BWa-0060",
+      "BWa-0070"
+    ],
+    "scope": "Store observations, claims, beliefs, evidence and provenance for persistent actors with controlled visibility.",
+    "out_of_scope": "Deep memory decay, generalized inference and prose generation.",
+    "acceptance": "Same world truth yields distinct beliefs; a non-witness cannot read a private event; claims retain speakers and source chains.",
+    "sources": [
+      "../EPISTEMIC_MODEL.md"
+    ],
+    "legacy": "S10"
+  },
+  {
+    "id": "BWa-0170",
+    "title": "Bounded NPC choices",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0150",
+      "BWa-0160"
+    ],
+    "scope": "Give selected actors a small economic/social repertoire, driven by goals and their own knowledge, with shared action execution.",
+    "out_of_scope": "General-purpose planning, fully autonomous companions and long-term ambitions.",
+    "acceptance": "Run two actors with different beliefs and trace goal, known information, candidate choice and outcome for each.",
+    "sources": [
+      "../ACTION_SYSTEM.md"
+    ],
+    "legacy": "S11"
+  },
+  {
+    "id": "BWa-0180",
+    "title": "Shipment embodiment",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0140",
+      "BWa-0130"
+    ],
+    "scope": "Materialize one relevant shipment as identified cargo and agents and allow it to resume coarse simulation.",
+    "out_of_scope": "Vehicle physics, fleets and open-ended caravan encounters.",
+    "acceptance": "Promotion and later loss retain cargo identity and prevent duplicate downstream stock.",
+    "sources": [
+      "../SIMULATION_LOD.md"
+    ],
+    "legacy": "S12"
+  },
+  {
+    "id": "BWa-0190",
+    "title": "Renewable resource feedback",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0100",
+      "BWa-0120"
+    ],
+    "scope": "Add one renewable stock, its regeneration and a visible extraction-pressure effect.",
+    "out_of_scope": "Food webs, migration and climate modeling.",
+    "acceptance": "Different extraction schedules yield reproducibly different stock trajectories including recovery if extraction eases.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
+    ],
+    "legacy": "S13"
+  },
+  {
+    "id": "BWa-0200",
+    "title": "Durable historical anchors",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0150",
+      "BWa-0180",
+      "BWa-0190"
+    ],
+    "scope": "Retain selected events for shortage/depletion, route changes and access changes through transition, save and history compression.",
+    "out_of_scope": "Authored history generation and an exhaustive historical archive.",
+    "acceptance": "Trace an old disruption through demotion, save/load and compaction to the original events and entities.",
+    "sources": [
+      "../WORLD_CONTINUITY_AND_SUCCESSION.md"
+    ],
+    "legacy": "S14"
+  },
+  {
+    "id": "BWa-0210",
+    "title": "Situation and pressure recognition",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0160",
+      "BWa-0200"
+    ],
+    "scope": "Recognize an actual shortage or access conflict and expose cause references and a closure rule.",
+    "out_of_scope": "Quest scripting, plot generation and salience tuning.",
+    "acceptance": "A pressure appears from real state and mutates or closes when that state changes, with a causal trace.",
+    "sources": [
+      "../IMPLEMENTATION_ROADMAP.md"
+    ],
+    "legacy": "S15"
+  },
+  {
+    "id": "BWa-0220",
+    "title": "SimLab causal inspection",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0170",
+      "BWa-0180",
+      "BWa-0190",
+      "BWa-0210"
+    ],
+    "scope": "Add seeded runs, world/settlement/actor inspection, event/state/stock traces, resolution, bottlenecks and invariant commands.",
+    "out_of_scope": "A Godot debug GUI and a generic query language.",
+    "acceptance": "Run a seeded broken-route case and recover the reason for its shortage and the source of an actor decision from CLI output alone.",
+    "sources": [
+      "../IMPLEMENTATION_ROADMAP.md"
+    ],
+    "legacy": "S16"
+  },
+  {
+    "id": "BWa-0230",
+    "title": "Seed batches and invariant reports",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0220"
+    ],
+    "scope": "Run reproducible seeded batches with distributions, invariants and minimum arguments to reproduce failures.",
+    "out_of_scope": "Arbitrary balance targets and lengthy CI runs on each edit.",
+    "acceptance": "A deliberately failing invariant reports the seed and replay command; repeated reports have identical authoritative results.",
+    "sources": [
+      "../LONGITUDINAL_SIMULATION_TESTS.md"
+    ],
+    "legacy": "S17"
+  },
+  {
+    "id": "BWa-0240",
+    "title": "Minimum succession and continuity",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0170",
+      "BWa-0200",
+      "BWa-0230"
+    ],
+    "scope": "Model one role vacancy and replacement, property and training transfer, with partial knowledge loss over generations.",
+    "out_of_scope": "Playable dynasty mechanics and a full demographic model.",
+    "acceptance": "A simulated institution survives multiple officeholders; ownership remains conserved and private expertise can disappear.",
+    "sources": [
+      "../WORLD_CONTINUITY_AND_SUCCESSION.md"
+    ],
+    "legacy": "S18"
+  },
+  {
+    "id": "BWa-0250",
+    "title": "PlayerProxy interventions",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0170",
+      "BWa-0210",
+      "BWa-0230"
+    ],
+    "scope": "Add exact scripted interventions and small contrasting policies to measure how player-like choices affect headless worlds.",
+    "out_of_scope": "Believable autonomous player emulation and all proposed policy styles.",
+    "acceptance": "Compare paired runs with the same seed and explain divergence using actual actions and event IDs.",
+    "sources": [
+      "../LONGITUDINAL_SIMULATION_TESTS.md"
+    ],
+    "legacy": "S19"
+  },
+  {
+    "id": "BWa-0260",
+    "title": "Headless world MVP gate",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0050",
+      "BWa-0150",
+      "BWa-0170",
+      "BWa-0180",
+      "BWa-0190",
+      "BWa-0210",
+      "BWa-0220",
+      "BWa-0230",
+      "BWa-0240",
+      "BWa-0250"
+    ],
+    "scope": "Run the three-town tin dependency benchmark with a supply disruption, multiresolution actors and long-run continuity.",
+    "out_of_scope": "A formal playable thesis pass or a release commitment.",
+    "acceptance": "Fresh checkout can replay the fixture, trace delivered tin and bronze, demonstrate continuity over generations, and rerun seed-batch invariants.",
+    "sources": [
+      "../IMPLEMENTATION_ROADMAP.md"
+    ],
+    "legacy": "Gate S-A"
+  },
+  {
+    "id": "BWa-0300",
+    "title": "Embodied action time",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0260",
+      "BWb-0010"
+    ],
+    "scope": "Realize local tile movement, reach, interaction and timed actions using the accepted timing contract in C# with a Godot projection.",
+    "out_of_scope": "A full combat roster, new regions and equipment breadth.",
+    "acceptance": "Movement, dialogue and a hostile action share authoritative time in the same map; headless and client input traces agree.",
+    "sources": [
+      "../COMBAT_AND_TIME_MODEL.md"
+    ],
+    "legacy": "P1"
+  },
+  {
+    "id": "BWa-0310",
+    "title": "Relative capability and failure",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0300"
+    ],
+    "scope": "Use a small attribute/skill set, meaningful use growth, Focus and a qualitative forecast. A consequential failed attempt opens or changes a later opportunity.",
+    "out_of_scope": "Final balances, fixed classes and all skills.",
+    "acceptance": "Two builds can use different affordances in the same encounter; an identical retry is unavailable until relevant state changes.",
+    "sources": [
+      "../ACTION_SYSTEM.md"
+    ],
+    "legacy": "P1"
+  },
+  {
+    "id": "BWa-0320",
+    "title": "Embodied combat and noncombat options",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0310"
+    ],
+    "scope": "Implement one weapon discipline and one ranged or alternate threat with environmental actions and readable reaction opportunities.",
+    "out_of_scope": "Combat roster, bosses and global physics.",
+    "acceptance": "A single encounter supports combat and a viable noncombat response; both run on shared action time without changing maps.",
+    "sources": [
+      "../COMBAT_AND_TIME_MODEL.md"
+    ],
+    "legacy": "P1"
+  },
+  {
+    "id": "BWa-0330",
+    "title": "Material substitution and crafting",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0120",
+      "BWa-0310"
+    ],
+    "scope": "Add only the materials, items and component recipe needed by the thesis; make property inheritance inspectable.",
+    "out_of_scope": "The broader production catalog and magic/alchemy.",
+    "acceptance": "Build one component weapon with three valid blade materials and show inherited differences in a player action.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md"
+    ],
+    "legacy": "P1"
+  },
+  {
+    "id": "BWa-0340",
+    "title": "Conversation and evidence transfers",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0160",
+      "BWa-0300"
+    ],
+    "scope": "Add ask/tell/verify and controlled disclosure, including one false or distorted retelling and a grounded way to refute it.",
+    "out_of_scope": "Full dialogue authoring technology, localization and an open-ended lie system.",
+    "acceptance": "Run truthful and false statements via the same rules; compare witness records with recipient beliefs and their provenance.",
+    "sources": [
+      "../EPISTEMIC_MODEL.md"
+    ],
+    "legacy": "P2"
+  },
+  {
+    "id": "BWa-0350",
+    "title": "Autonomous accusation and shared play actions",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0170",
+      "BWa-0340",
+      "BWb-0040"
+    ],
+    "scope": "Let NPC actions generate the missing-object event and accusation, with bounded motives, relationships and independent resolutions.",
+    "out_of_scope": "Universal NPC planning and a content library.",
+    "acceptance": "Same rules produce meaningfully different witnesses, accusers, accused or information paths across controlled seeds; a no-player run progresses.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md"
+    ],
+    "legacy": "P3"
+  },
+  {
+    "id": "BWa-0360",
+    "title": "Actor resolution and importance in play",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0130",
+      "BWa-0300",
+      "BWa-0350"
+    ],
+    "scope": "Let important actors promote into embodied play without dropping ongoing goals or contradicting recorded coarse history.",
+    "out_of_scope": "Full-world resolution tuning and rich companion control.",
+    "acceptance": "Replay promotion and demotion around an active situation and audit actor/item identity, location, action timing and retained history.",
+    "sources": [
+      "../SIMULATION_LOD.md"
+    ],
+    "legacy": "P3"
+  },
+  {
+    "id": "BWa-0370",
+    "title": "Storylets, salience and delivery",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0210",
+      "BWa-0350"
+    ],
+    "scope": "Create a small authored library that recognizes the accusation's conditions, casts roles and delivers leads through speakers or a notice board.",
+    "out_of_scope": "Autonomous prose generation and any attempt to surface hidden truth directly.",
+    "acceptance": "When one information carrier is unavailable, a valid alternative or a missed opportunity follows from world state; generated text introduces no new facts.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md"
+    ],
+    "legacy": "P4"
+  },
+  {
+    "id": "BWa-0380",
+    "title": "Knowledge journal and two evidence routes",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0310",
+      "BWa-0340",
+      "BWa-0370"
+    ],
+    "scope": "Cluster people, claims, evidence and known leads. Integrate two causally distinct player investigations and at least one consequence of failure.",
+    "out_of_scope": "A raw knowledge graph, full wiki, and many story templates.",
+    "acceptance": "Play both paths in Godot; test what can be learned, who supplied it, and why neither hidden truth nor an invalid lead appears.",
+    "sources": [
+      "../KNOWLEDGE_UI.md"
+    ],
+    "legacy": "P4"
+  },
+  {
+    "id": "BWa-0390",
+    "title": "Town, wilderness and site integration",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0320",
+      "BWa-0330",
+      "BWa-0360",
+      "BWa-0370"
+    ],
+    "scope": "Build the thesis-sized town, connected wilderness, site, persistent home/room, creature set and one local ecological/calamity pressure.",
+    "out_of_scope": "Procedurally generated cities, multi-region economies and production art.",
+    "acceptance": "A player can leave for a material, encounter ecological context, craft on return and observe an independently changed town situation.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md"
+    ],
+    "legacy": "P5"
+  },
+  {
+    "id": "BWa-0400",
+    "title": "Recorded gameplay replay",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0050",
+      "BWa-0300",
+      "BWa-0380"
+    ],
+    "scope": "Persist a real Godot session's gameplay inputs against the same Core snapshot and add a replay route in SimLab.",
+    "out_of_scope": "Video capture, networking and arbitrary debugger rewind.",
+    "acceptance": "Capture a client investigation, replay headlessly, assert matching authoritative state/events and then continue.",
+    "sources": [
+      "../IMPLEMENTATION_ROADMAP.md"
+    ],
+    "legacy": "S20"
+  },
+  {
+    "id": "BWa-0410",
+    "title": "Playable thesis gate",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0380",
+      "BWa-0390",
+      "BWa-0400",
+      "BWb-0030"
+    ],
+    "scope": "Run formal Gate A playtests and relevant causal, resolution and runtime proofs against the canonical thesis requirements.",
+    "out_of_scope": "World expansion, content quotas and a release-date commitment.",
+    "acceptance": "A tester reconstructs a causal story and a consequence of their own choice; multiple seeds and no-player runs pass the canonical thesis criteria. Record quality and performance evidence.",
+    "sources": [
+      "../THESIS_PROTOTYPE.md"
+    ],
+    "legacy": "Gate A"
+  }
+]

@@ -6,6 +6,12 @@ permissions:
   contents: read
 
 jobs:
+  roadmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 tools/roadmap.py check
+
   core:
     runs-on: ubuntu-latest
     steps:

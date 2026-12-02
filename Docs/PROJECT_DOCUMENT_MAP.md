@@ -12,7 +12,7 @@ When two documents appear to conflict, use this order:
 
 1. `DESIGN_CONSTITUTION.md` — hard product and architecture laws.
 2. Dedicated subsystem contract — canonical implementation-facing definition for that subject.
-3. `IMPLEMENTATION_ROADMAP.md` — current dependency order and evidence gates.
+3. `IMPLEMENTATION_ROADMAP.md` — technical milestones and evidence gates. The agentic roadmap owns executable dependencies and status.
 4. `THESIS_PROTOTYPE.md` — integrated prototype scope and acceptance criteria.
 5. `Standalone_Systemic_RPG_Draft_Design_Bible.md` — broad synthesis and rationale.
 6. `REPLAYABILITY_LONGEVITY_DESIGN_AUDIT.md` and research strategy files — findings/rationale that may be promoted into canonical subsystem docs.
@@ -50,7 +50,7 @@ Character divergence + longitudinal validation
 Content multiplication + long-term progression
 ```
 
-`IMPLEMENTATION_ROADMAP.md` owns the exact engineering sequence.
+The [agentic roadmap](roadmap/README.md) owns the executable task sequence and work status.
 
 ## Subject Ownership Matrix
 
@@ -71,7 +71,8 @@ Content multiplication + long-term progression
 | Places / settlement morphology / topology | `PROCEDURAL_PLACES_AND_SETTLEMENTS.md` | variance, economy, history | world generation |
 | Player knowledge / situation graph UI | `KNOWLEDGE_UI.md` | epistemics | UI, dialogue, investigation |
 | Playable thesis proof | `THESIS_PROTOTYPE.md` | core simulation + narrative | Gate A |
-| Simulation MVP / engineering order | `IMPLEMENTATION_ROADMAP.md` | all core contracts | coding agents |
+| Simulation MVP gates and scope | `IMPLEMENTATION_ROADMAP.md` | all core contracts | coding agents |
+| Executable work, dependencies and status | [Agentic roadmap](roadmap/README.md) | design contracts and gates | coding agents |
 | Long-run validation | `LONGITUDINAL_SIMULATION_TESTS.md` | all simulated systems | SimLab / CI |
 | BQ empirical evidence | `BQ_TO_STANDALONE_LESSONS.md` | BQ runtime | design revisions |
 | Replayability audit rationale | `REPLAYABILITY_LONGEVITY_DESIGN_AUDIT.md` | prior corpus | promoted subsystem docs |
@@ -122,7 +123,7 @@ For a coding task:
 ```text
 AGENT_WORKFLOW.md
 → DESIGN_CONSTITUTION.md
-→ IMPLEMENTATION_ROADMAP.md current milestone
+→ roadmap/README.md and selected task card
 → canonical subsystem owner from this map
 → only directly connected dependencies required by the change
 → relevant tests / fixtures

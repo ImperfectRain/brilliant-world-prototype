@@ -2,8 +2,10 @@
 
 ## Document Role and Connections
 
-**Status:** Canonical engineering order for the first simulation program.  
-**Owns:** dependency sequence, milestone boundaries, validation gates, and explicit non-goals for the headless simulation foundation.  
+**Status:** Canonical technical scope for the first simulation program.
+
+**Owns:** Headless milestone boundaries, validation gates and explicit non-goals. The [agentic roadmap](roadmap/README.md) owns executable ordering, prerequisites and status. S00-S20 below are technical references mapped to roadmap cards.
+
 **Depends on:** `DESIGN_CONSTITUTION.md`, `PROJECT_DOCUMENT_MAP.md`, subsystem contracts.  
 **Feeds:** agent task prompts, SimLab work, `THESIS_PROTOTYPE.md`, later Godot integration.
 

@@ -4,7 +4,7 @@ Standalone systemic RPG. Build toward a player being able to explain what happen
 
 ## Start a task
 
-1. Check Git status and recent commits. Read [current state](Docs/DEVELOPMENT_STATE.md), then pick the milestone matching the request.
+1. Check Git status and recent commits. Read [current state](Docs/DEVELOPMENT_STATE.md) and the [agentic roadmap](Docs/roadmap/README.md). Run `python tools/roadmap.py ready` and `python tools/roadmap.py show <ID>` to choose a task and check its prerequisites and acceptance.
 2. Locate the affected subsystem in [the document map](Docs/PROJECT_DOCUMENT_MAP.md). Read its owning contract and relevant [constitutional laws](Docs/DESIGN_CONSTITUTION.md). Read the sections of [agent workflow](Docs/AGENT_WORKFLOW.md) relevant to the change. Use the design bible and archived transcript for rationale when needed.
 3. Identify the owner of each state change, the smallest player-visible result or simulation invariant, and the command/seed that will prove it. Start at the repository root and read any nearer AGENTS.md before editing its directory. Preserve other contributors' work. Use an isolated branch or worktree for parallel tasks and avoid concurrent edits to the same contract.
 
@@ -21,5 +21,5 @@ Standalone systemic RPG. Build toward a player being able to explain what happen
 - Headless checks: `dotnet run --project tests/BrilliantWorld.Specs --configuration Release`.
 - Terminal playtest: `dotnet run --project tools/BrilliantWorld.SimLab -- 42`.
 - Godot verification: follow [README](README.md) for the pinned .NET editor and runtime smoke test.
-- Run affected checks. Record observable outcomes, failing or unavailable checks and the next bounded dependency in the current-state document when milestone state changes. Keep accepted architectural decisions in version control. Use commit history for implementation history and the current-state document for the next session.
+- Run affected checks and record acceptance evidence in the roadmap card before marking it done. Run `python tools/roadmap.py check` for roadmap edits. Keep the next practical step in the current-state document and accepted architectural decisions in version control.
 - Keep reports to Elijah short: what is playable, what was verified, and the next meaningful milestone. Keep implementation depth and reproducible evidence in the repo.

@@ -33,7 +33,7 @@ Before changing code, read only the material required for the current task.
 Always read:
 
 1. `DESIGN_CONSTITUTION.md`
-2. `IMPLEMENTATION_ROADMAP.md` or the current milestone/task specification
+2. [Agentic roadmap](roadmap/README.md) and the selected task card
 3. The design document for the subsystem being changed
 
 Read when relevant:
@@ -61,7 +61,7 @@ Start every implementation task with this path:
 ```text
 AGENT_WORKFLOW.md
 → DESIGN_CONSTITUTION.md
-→ IMPLEMENTATION_ROADMAP.md (current milestone only)
+→ roadmap/README.md and selected task card
 → PROJECT_DOCUMENT_MAP.md (find canonical subject owner)
 → owning subsystem document
 → only directly connected dependency documents needed by the change
@@ -104,7 +104,7 @@ Do not silently choose convenient wording.
 
 Code changes should update docs only when they establish or invalidate a durable contract.
 
-Do not create stale progress prose. Current implementation state belongs in Git, tests, and `IMPLEMENTATION_ROADMAP.md` evidence/status conventions.
+Do not create stale progress prose. Current implementation state belongs in Git, tests, and [agentic roadmap](roadmap/README.md) evidence records.
 
 When a subsystem rule changes, update:
 
@@ -923,7 +923,7 @@ To minimize token/context waste:
 - inspect targeted files before broad repository searches;
 - use symbols/tests to locate implementation;
 - do not repeatedly reread unchanged design documents;
-- keep milestone state in `IMPLEMENTATION_ROADMAP.md`, not chat history;
+- keep task state in the [agentic roadmap](roadmap/README.md), not chat history;
 - record architecture decisions in repository docs;
 - rely on tests and causal fixtures as executable memory;
 - summarize completed work in commit messages and short handoffs;
@@ -1054,7 +1054,7 @@ The project succeeds only if increasingly complex behavior remains **causal, ins
 
 # 15. Simulation-Milestone Operating Loop
 
-For milestones in `IMPLEMENTATION_ROADMAP.md`, prefer this loop:
+For tasks in the [agentic roadmap](roadmap/README.md), prefer this loop:
 
 ```text
 1. Re-anchor to Git + current milestone.
@@ -1077,7 +1077,8 @@ A new agent session should recover state from:
 
 ```text
 Git history/status
-+ IMPLEMENTATION_ROADMAP.md
++ Docs/roadmap/README.md and selected task card
++ Docs/DEVELOPMENT_STATE.md
 + PROJECT_DOCUMENT_MAP.md
 + canonical subsystem contract
 + tests/fixtures

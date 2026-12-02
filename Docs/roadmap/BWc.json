@@ -1,0 +1,109 @@
+[
+  {
+    "id": "BWc-0010",
+    "title": "World sandbox expansion",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0410"
+    ],
+    "scope": "Extend the demonstrated regional model with practical variations in ecology, culture, institutions and purpose-first locations. Keep the next region bounded by explicit gameplay contrasts.",
+    "out_of_scope": "Full world population, generated cities everywhere and mythic systems.",
+    "acceptance": "Two places created from different needs demonstrably differ in routes, availability and player choices.",
+    "sources": [
+      "../PROCEDURAL_PLACES_AND_SETTLEMENTS.md"
+    ],
+    "legacy": "P6"
+  },
+  {
+    "id": "BWc-0020",
+    "title": "Trajectory and opportunity variation",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0010"
+    ],
+    "scope": "Introduce distinct aptitude/relationship/technique paths and meaningful material, teacher or institution absences across test worlds.",
+    "out_of_scope": "Final growth curves, complete classes and an endgame progression tree.",
+    "acceptance": "In matched scenarios, characters access different tools and choices that remain useful in their own contexts.",
+    "sources": [
+      "../CHARACTER_TRAJECTORY_AND_REPLAYABILITY.md"
+    ],
+    "legacy": "P7"
+  },
+  {
+    "id": "BWc-0030",
+    "title": "Divergence gate",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0020"
+    ],
+    "scope": "Run same-world character profiles and cross-world comparisons against the established progression and variance contracts.",
+    "out_of_scope": "A requirement for symmetrical balance or equal power.",
+    "acceptance": "Controlled hour-20 profiles show materially different skills, opportunities, relationships and resolutions with evidence of why.",
+    "sources": [
+      "../LONGITUDINAL_SIMULATION_TESTS.md"
+    ],
+    "legacy": "Gate B"
+  },
+  {
+    "id": "BWc-0040",
+    "title": "Longitudinal world gate",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0010",
+      "BWc-0020"
+    ],
+    "scope": "Run multi-decade and multi-century worlds with interventions, succession, ecology and knowledge checks.",
+    "out_of_scope": "Perfect equilibrium and simulation of all entities at full resolution.",
+    "acceptance": "Report distributions and reproducible anomalies for economic, ecological, knowledge, continuity and homogenization risks against the accepted baseline.",
+    "sources": [
+      "../LONGITUDINAL_SIMULATION_TESTS.md"
+    ],
+    "legacy": "Gate C"
+  },
+  {
+    "id": "BWc-0050",
+    "title": "Define the first release target",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0410",
+      "BWc-0030",
+      "BWc-0040"
+    ],
+    "scope": "Write an explicit release scope covering playable area, systems/content caps, platform, save support, performance, accessibility and release verification.",
+    "out_of_scope": "Committing to a date or assuming all design-bible systems ship together.",
+    "acceptance": "A reviewed release brief defines player-facing done, measurable constraints and what remains later. Split implementation tasks from this brief before content production.",
+    "sources": [
+      "../PROJECT_FLOWCHART.md"
+    ]
+  },
+  {
+    "id": "BWc-0060",
+    "title": "Multiply validated content",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050"
+    ],
+    "scope": "Prove the release plan's first content batch using validated actions, material tags, places and narrative formats. Stage additional batches as independent tasks when sized.",
+    "out_of_scope": "A blanket mandate to build every culture, recipe or site from the design bible.",
+    "acceptance": "Build, run and reproduce a representative cross-system batch against the accepted quality bar with coverage of dominant strategies and repetitive situations.",
+    "sources": [
+      "../PROJECT_FLOWCHART.md"
+    ],
+    "legacy": "P8"
+  },
+  {
+    "id": "BWc-0070",
+    "title": "Prove one mythic or continuing-world loop",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050"
+    ],
+    "scope": "Prototype one structural late-game power or playable succession handoff that alters existing world systems; choose the experiment in the release brief or a follow-up decision.",
+    "out_of_scope": "Full pantheon, a comprehensive endgame and automatic inclusion in the first release.",
+    "acceptance": "Trace the lasting consequences and valid counterplay of the chosen intervention, including what survives the character.",
+    "sources": [
+      "../LONG_TERM_PROGRESSION_AND_ENDGAME.md"
+    ],
+    "legacy": "P9"
+  }
+]
