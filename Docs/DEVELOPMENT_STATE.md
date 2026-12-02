@@ -6,7 +6,7 @@ The Missing Seal is an early test of phases A–C and a simplified resolution fr
 
 The initial implementation provides a narrow action API, integer action time, sequential event IDs, cause links, a player projection, and a versioned replay envelope. The replay reconstructs state rather than storing a production snapshot. The schema is a prototype, and the game currently plays in memory. Review regression checks in `tests/BrilliantWorld.Specs`.
 
-Local verification covers three starting configurations across 12 seeds, deterministic replay continuation, evidence privacy, rejected actions, and the two terminal outcomes. The graphical client has a separate Godot .NET smoke check. Local verification of that client requires the .NET edition of Godot and a reachable NuGet package source.
+Local verification covers three starting configurations across 12 seeds, deterministic replay continuation, evidence privacy, rejected actions, both terminal outcomes, and the Windows launcher. [GitHub Actions run 46953705564](https://github.com/ImperfectRain/brilliant-world-prototype/actions/runs/46953705564) passed core checks and built and exercised the graphical client under Godot 4.7.2 .NET headless. A visible desktop playtest remains pending.
 
 ## Bottom-up delivery
 
