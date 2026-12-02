@@ -10,7 +10,7 @@ Local verification covers three starting configurations across 12 seeds, determi
 
 ## Carry work between sessions
 
-Use the [agentic roadmap](roadmap/README.md) for task status, dependencies and acceptance evidence. Use this handoff for the next practical step. Put stable cross-system decisions in `Docs/decisions/` and find detailed ownership through the [project document map](PROJECT_DOCUMENT_MAP.md).
+Use the [agentic roadmap](roadmap/README.md) for task status, dependencies and acceptance evidence. The [full-game roadmap](roadmap/FULL_GAME.md) defines the proposed release boundary and milestone gates. Use this handoff for the next practical step. Put stable cross-system decisions in `Docs/decisions/` and find detailed ownership through the [project document map](PROJECT_DOCUMENT_MAP.md).
 
 - **BWa-0020** is complete. The fixture uses world-scoped actor, place, item and event IDs. Version-one replay remains readable.
 - Start **BWa-0030** for the deterministic clock and random streams. Snapshot/replay and the shared world model follow.

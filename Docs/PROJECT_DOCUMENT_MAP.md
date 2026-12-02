@@ -76,6 +76,7 @@ The [agentic roadmap](roadmap/README.md) owns the executable task sequence and w
 | Player knowledge / situation graph UI | `KNOWLEDGE_UI.md` | epistemics | UI, dialogue, investigation |
 | Playable thesis proof | `THESIS_PROTOTYPE.md` | core simulation + narrative | Gate A |
 | Simulation MVP gates and scope | `IMPLEMENTATION_ROADMAP.md` | all core contracts | coding agents |
+| Full-game production scope and gates | [Full-game roadmap](roadmap/FULL_GAME.md) | design contracts and evidence gates | reviewers and coding agents |
 | Executable work, dependencies and status | [Agentic roadmap](roadmap/README.md) | design contracts and gates | coding agents |
 | Long-run validation | `LONGITUDINAL_SIMULATION_TESTS.md` | all simulated systems | SimLab / CI |
 | BQ empirical evidence | `BQ_TO_STANDALONE_LESSONS.md` | BQ runtime | design revisions |

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "BWd-0010",
+    "title": "Packaged platform feasibility",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0410"
+    ],
+    "scope": "Export and exercise a desktop build on a clean candidate machine. Measure install, startup, input, save path and recovery behavior; report target-specific constraints to the release brief.",
+    "out_of_scope": "A final platform commitment, public distribution and automatic support for every editor OS.",
+    "acceptance": "A tester can install and use the packaged build without the editor or SDK. Record exact platform, export steps, results and gaps.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0020",
+    "title": "Release content pipeline",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050"
+    ],
+    "scope": "Define the supported asset and content formats, authoring templates, versioned catalog IDs, validation, attribution and reproducible build/package steps for approved content families.",
+    "out_of_scope": "A generic engine editor, mod marketplace and the content backlog itself.",
+    "acceptance": "Run author-to-build validation on valid and deliberately invalid definitions, places and situations; invalid references, unreachable required topology and missing required assets fail with actionable diagnostics.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0030",
+    "title": "New-character and ordinary-life loop",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050"
+    ],
+    "scope": "Connect world slots, character start, orientation, town/home, relationships, preparation, exploration and ordinary defeat/recovery with player-readable feedback.",
+    "out_of_scope": "All origin options, a full home-building game and final art for every interaction.",
+    "acceptance": "A fresh player starts unaided, prepares at home, takes a trip, survives a meaningful setback, returns, saves and continues with the same consequences.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0040",
+    "title": "Structural payoff and aftermath",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050",
+      "BWc-0030"
+    ],
+    "scope": "Implement one release-scoped end-state or durable payoff in a place, institution or ecology. Extend existing actions with alternate paths, opposition, missed-event aftermath and traceable consequences.",
+    "out_of_scope": "Mandatory linear plot, a full divine system and automatic retirement after completion.",
+    "acceptance": "Two viable character paths can reach or deliberately decline the payoff. The world records a legible consequence and has a supported ending or continued-play state.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0050",
+    "title": "Playable systems integration",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050",
+      "BWd-0020"
+    ],
+    "scope": "Integrate the approved release-level actions and systemic surfaces at representative depth, including combat and noncombat, travel, trade, inventory, crafting, journal and optional companion support if selected.",
+    "out_of_scope": "Completing the entire content inventory or implementing unapproved feature families.",
+    "acceptance": "Representative builds use shared player/NPC rules, show distinct opportunities, and pass save/load, information privacy and fail/recover checks without developer commands.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0060",
+    "title": "Campaign alpha gate",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0060",
+      "BWd-0030",
+      "BWd-0040",
+      "BWd-0050"
+    ],
+    "scope": "Run the complete first-release gameplay arc on provisional content and capture independent player evidence. Exercise both the town/home loop and the adventure loop.",
+    "out_of_scope": "A full-content claim, final asset count and launch readiness.",
+    "acceptance": "Fresh players traverse creation to a recognizable payoff via two distinct approaches across approved test seeds, including a persisted failure or missed-event consequence and a successful restart.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0070",
+    "title": "Approved content complete",
+    "status": "planned",
+    "depends_on": [
+      "BWd-0060",
+      "BWd-0020"
+    ],
+    "scope": "Produce the release brief's approved areas, sites, encounters, narratives, items/recipes, presentation and audio. Close or explicitly disposition each inventory entry.",
+    "out_of_scope": "New unapproved content families and open-ended numerical breadth.",
+    "acceptance": "The approved content inventory is accounted for in a packaged build. Representative seeds have valid routes and substitutes; repetition, dominant strategies and asset provenance are audited.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0075",
+    "title": "Approved features complete",
+    "status": "planned",
+    "depends_on": [
+      "BWd-0060"
+    ],
+    "scope": "Complete approved feature breadth, UI navigation, platform inputs, accessibility/localization support and game feedback, and settle scope changes through the release brief.",
+    "out_of_scope": "Treating deep mythic/continuing-world experiments as mandatory without a release decision.",
+    "acceptance": "Every approved feature has a passing acceptance case or a documented approved scope change; no critical path depends on temporary debugging UI or placeholder behavior.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0080",
+    "title": "Release beta gate",
+    "status": "planned",
+    "depends_on": [
+      "BWd-0070",
+      "BWd-0075",
+      "BWd-0090"
+    ],
+    "scope": "Run release-size external-facing playtests and QA covering onboarding, ordinary life, multiple character approaches, payoff clarity, difficulty, inputs, accessibility and data guarantees.",
+    "out_of_scope": "Adding major new features after beta or treating desktop smoke tests as player validation.",
+    "acceptance": "Fresh players can reach the payoff, recover from ordinary failure, and interpret the journal. No open release-blocking failure, softlock, information leak, accessibility regression or save defect remains.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0090",
+    "title": "Release-scale simulation and save qualification",
+    "status": "planned",
+    "depends_on": [
+      "BWd-0070",
+      "BWd-0075",
+      "BWc-0040",
+      "BWb-0130"
+    ],
+    "scope": "Rehearse a busy town, multi-region travel, worst-case generated site and long-running slot with release-sized content. Exercise your supported save versions, catalog changes, interrupted writes and last-good recovery.",
+    "out_of_scope": "Approval of unmeasured hardware and a replacement storage engine without evidence.",
+    "acceptance": "Record workload/seed, hardware, action latency and framerate distribution, wall time, memory, save/load and growth, and pass approved budgets. Preserve identities, event references, visited spaces and conservation across migration and resolution changes.",
+    "sources": [
+      "FULL_GAME.md",
+      "../PERSISTENCE_AND_DATA.md"
+    ]
+  },
+  {
+    "id": "BWd-0100",
+    "title": "Release candidate gate",
+    "status": "planned",
+    "depends_on": [
+      "BWd-0080"
+    ],
+    "scope": "Pin the candidate source revision, asset manifest, content and save schema, package hashes and supported target matrix. Run the clean install, upgrade, restart and completion checklist.",
+    "out_of_scope": "Publication, untested last-minute changes and a promise of unapproved platform coverage.",
+    "acceptance": "On each declared target, qualify the exact packaged build without developer tools. Test representative earlier saves, restart/recovery, controls/accessibility, core play completion and rollback preparation.",
+    "sources": [
+      "FULL_GAME.md",
+      "../PERSISTENCE_AND_DATA.md"
+    ]
+  },
+  {
+    "id": "BWd-0110",
+    "title": "First full release",
+    "status": "planned",
+    "depends_on": [
+      "BWd-0100"
+    ],
+    "scope": "With release approval, distribute only the qualified candidate. Publish supported install/update instructions, known issues, save/rollback policy and support responsibilities.",
+    "out_of_scope": "Automatic publishing and inclusion of undefined expansions.",
+    "acceptance": "Authorized launch, artifacts verified against the candidate hashes, and installation/support/rollback instructions available for approved targets.",
+    "sources": [
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWd-0120",
+    "title": "Post-release compatibility and patch operation",
+    "status": "planned",
+    "depends_on": [
+      "BWd-0110"
+    ],
+    "scope": "Operationalize player reports, regression fixtures, versioned update checks and support for released saves within the approved policy.",
+    "out_of_scope": "An open-ended promise of content updates or support on unapproved targets.",
+    "acceptance": "A controlled patch rehearsal or first approved patch identifies affected packaged builds, exercises existing saves, verifies rollback, and tracks severe regression triage against named ownership.",
+    "sources": [
+      "FULL_GAME.md",
+      "../PERSISTENCE_AND_DATA.md"
+    ]
+  }
+]

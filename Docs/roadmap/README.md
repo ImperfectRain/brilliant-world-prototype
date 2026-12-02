@@ -2,6 +2,8 @@
 
 This directory owns executable work scope, dependencies and task status. [Implementation roadmap](../IMPLEMENTATION_ROADMAP.md) explains the headless milestones and their original proof cases. [Thesis prototype](../THESIS_PROTOTYPE.md) and the [design constitution](../DESIGN_CONSTITUTION.md) own game requirements. The task graph must preserve those requirements. [Development state](../DEVELOPMENT_STATE.md) records the current handoff.
 
+Read the [full-game milestones](FULL_GAME.md) for release gates, boundaries and the proposed 1.0 goal.
+
 ## Start here
 
 ```sh
@@ -18,9 +20,10 @@ Run from the repository root with Python 3.9 or later. Pick a ready task that se
 | --- | --- | --- |
 | [BWa](BWa.json) | Core spine | Deterministic kernel, headless world MVP, and formal playable thesis. |
 | [BWb](BWb.json) | Supporting proofs | Focused dependencies that strengthen or unblock a core step, and independent playable probes. |
-| [BWc](BWc.json) | After the thesis | World and character divergence, long-run proof, release definition, and later content or mythic experiments. These are coarse checkpoints to split as they approach. |
+| [BWc](BWc.json) | Game depth | World and character divergence, long-run proof, release definition, first content batch, and independent full-vision proofs. |
+| [BWd](BWd.json) | Production and release | Package feasibility, campaign alpha, content and feature completion, beta, release candidate, launch and patch readiness. |
 
-Gate S-A is **BWa-0260**. Gate A is **BWa-0410**. Gates B and C are **BWc-0030** and **BWc-0040**. The formal thesis follows the headless gate. **BWb-0040** exercises the first NPC-generated opening without waiting for the regional economy or succession. The release footprint is an explicit decision at **BWc-0050**.
+Gate S-A is **BWa-0260**. Gate A is **BWa-0410**. Gates B and C are **BWc-0030** and **BWc-0040**. The formal thesis follows the headless gate. **BWb-0040** exercises the first NPC-generated opening without waiting for the regional economy or succession. The release footprint is an explicit decision at **BWc-0050**. If it approves a full-vision feature for 1.0, add the scoped implementation and acceptance dependencies to **BWd-0075**. Until that decision, **BWc-0080** and **BWc-0090** are separate full-vision proofs.
 
 ## Foundation contracts
 

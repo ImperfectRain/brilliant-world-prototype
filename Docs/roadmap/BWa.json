@@ -41,7 +41,7 @@
     ],
     "scope": "Own integer simulation time in Core and introduce independent seeded random streams with serializable positions.",
     "out_of_scope": "Final combat timing, calendar presentation and procedural content.",
-    "acceptance": "Reload restores time and stream positions; consuming one stream leaves the others unchanged.",
+    "acceptance": "Round-trip a standalone clock and RNG state token. Advance it after restoration and compare time and stream positions; consuming one stream leaves the others unchanged. Full slot reload is later.",
     "sources": [
       "../COMBAT_AND_TIME_MODEL.md"
     ],

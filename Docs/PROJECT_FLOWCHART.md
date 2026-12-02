@@ -131,7 +131,7 @@ flowchart TD
  V --> K
 ```
 
-This flowchart describes capability phases and design gates. The [agentic roadmap](roadmap/README.md) owns executable prerequisites and work status.
+This flowchart describes capability phases and design gates. The [agentic roadmap](roadmap/README.md) owns executable prerequisites and work status. The [full-game roadmap](roadmap/FULL_GAME.md) connects those capabilities to production, beta and launch gates.
 
 ## Core experiential loops
 

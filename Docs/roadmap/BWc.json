@@ -8,7 +8,7 @@
     ],
     "scope": "Extend the demonstrated regional model with practical variations in ecology, culture, institutions and purpose-first locations. Keep the next region bounded by explicit gameplay contrasts.",
     "out_of_scope": "Full world population, generated cities everywhere and mythic systems.",
-    "acceptance": "Two places created from different needs demonstrably differ in routes, availability and player choices.",
+    "acceptance": "Play a town-expedition-return loop across two different functional places. Show how their routes or opportunities change play, trace a visible NPC or market consequence during the trip, and preserve it after reload.",
     "sources": [
       "../PROCEDURAL_PLACES_AND_SETTLEMENTS.md"
     ],
@@ -54,7 +54,7 @@
     ],
     "scope": "Run multi-decade and multi-century worlds with interventions, succession, ecology and knowledge checks.",
     "out_of_scope": "Perfect equilibrium and simulation of all entities at full resolution.",
-    "acceptance": "Report distributions and reproducible anomalies for economic, ecological, knowledge, continuity and homogenization risks against the accepted baseline.",
+    "acceptance": "Before the run record seeds, time horizons and anomaly bands derived from SimLab baselines. Repeat seeded intervention/control runs, close hard invariant failures, and record reproducible soft anomalies with an explicit scope decision. Keep a fast regression set and a longer batch.",
     "sources": [
       "../LONGITUDINAL_SIMULATION_TESTS.md"
     ],
@@ -67,11 +67,12 @@
     "depends_on": [
       "BWa-0410",
       "BWc-0030",
-      "BWc-0040"
+      "BWc-0040",
+      "BWd-0010"
     ],
-    "scope": "Write an explicit release scope covering playable area, systems/content caps, platform, save support, performance, accessibility and release verification.",
+    "scope": "Approve the first release arc and recognizable payoff, target and input matrix, content/region and feature caps, accessibility/localization, target hardware and budgets, save/update support and optional full-vision branches.",
     "out_of_scope": "Committing to a date or assuming all design-bible systems ship together.",
-    "acceptance": "A reviewed release brief defines player-facing done, measurable constraints and what remains later. Split implementation tasks from this brief before content production.",
+    "acceptance": "A reviewed release brief records the boundary and measurable gates, explicitly carries or defers each companion, mythic or successor feature, and authorizes a representative production batch. Revisit initial caps if measured batch cost or test evidence changes.",
     "sources": [
       "../PROJECT_FLOWCHART.md"
     ]
@@ -81,11 +82,12 @@
     "title": "Multiply validated content",
     "status": "planned",
     "depends_on": [
-      "BWc-0050"
+      "BWc-0050",
+      "BWd-0020"
     ],
     "scope": "Prove the release plan's first content batch using validated actions, material tags, places and narrative formats. Stage additional batches as independent tasks when sized.",
     "out_of_scope": "A blanket mandate to build every culture, recipe or site from the design bible.",
-    "acceptance": "Build, run and reproduce a representative cross-system batch against the accepted quality bar with coverage of dominant strategies and repetitive situations.",
+    "acceptance": "Build and play a representative cross-system batch. Preserve alternate routes and item/recipe semantics, audit repetitive patterns and dominant strategies, and record authoring time, validation/review time and rework.",
     "sources": [
       "../PROJECT_FLOWCHART.md"
     ],
@@ -94,7 +96,7 @@
   {
     "id": "BWc-0070",
     "title": "Prove one mythic or continuing-world loop",
-    "status": "planned",
+    "status": "superseded",
     "depends_on": [
       "BWc-0050"
     ],
@@ -104,6 +106,46 @@
     "sources": [
       "../LONG_TERM_PROGRESSION_AND_ENDGAME.md"
     ],
-    "legacy": "P9"
+    "legacy": "P9",
+    "replaced_by": [
+      "BWc-0080",
+      "BWc-0090"
+    ],
+    "evidence": [
+      "Docs/roadmap/FULL_GAME.md separates structural powers from same-world handoff because the player outcomes and persistence invariants differ."
+    ]
+  },
+  {
+    "id": "BWc-0080",
+    "title": "Mythic power and structural transformation",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050",
+      "BWd-0040"
+    ],
+    "scope": "Extend one earned technique or capability into a limited ecological, institutional or metaphysical change. Express cost and opposition through shared world rules.",
+    "out_of_scope": "A complete pantheon, universal magic and a mandatory 1.0 dependency.",
+    "acceptance": "Compare paired runs and trace both the intended lasting effect and a later tradeoff or viable response through material, institutional or knowledge state.",
+    "sources": [
+      "../LONG_TERM_PROGRESSION_AND_ENDGAME.md",
+      "FULL_GAME.md"
+    ]
+  },
+  {
+    "id": "BWc-0090",
+    "title": "Playable same-world succession",
+    "status": "planned",
+    "depends_on": [
+      "BWc-0050",
+      "BWd-0030",
+      "BWb-0120"
+    ],
+    "scope": "Allow an opted-in character to retire into the existing simulation and hand control to a successor or new start in the same world. Preserve prior character identity and causal world state.",
+    "out_of_scope": "Automatic stat inheritance, a full dynasty game and a mandatory 1.0 dependency.",
+    "acceptance": "Save and reload the handoff. The old actor remains traceable, property and obligations follow inheritance rules, unique items conserve identity, and the successor encounters historical effects without private knowledge or stat carryover.",
+    "sources": [
+      "../WORLD_CONTINUITY_AND_SUCCESSION.md",
+      "FULL_GAME.md"
+    ]
   }
 ]
