@@ -10,6 +10,14 @@ On Windows, double-click `Play.cmd` with the [.NET 10 SDK](https://dotnet.micros
 dotnet run --project tools/BrilliantWorld.SimLab -- 42
 ```
 
+To save and resume a terminal investigation, pass a slot path in an existing directory:
+
+```sh
+dotnet run --project tools/BrilliantWorld.SimLab -- 42 --slot case.json
+```
+
+Enter `s` to save. Relaunch with the same slot to continue. If the backup was recovered, enter `s <new-path>` to save the recovered case separately.
+
 ## Godot client
 
 Use [Godot 4.7.2 .NET](https://godotengine.org/download/archive/4.7.2-stable/) and the .NET 10 SDK. Open `src/BrilliantWorld.Godot/project.godot` and press F5. The engine-independent simulation is shared with the terminal.

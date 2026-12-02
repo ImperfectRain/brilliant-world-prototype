@@ -1,7 +1,18 @@
 using BrilliantWorld.Core;
+using System.Text.Json.Nodes;
 
 Check(typeof(Accusation).Assembly.GetReferencedAssemblies().All(a => !a.Name!.StartsWith("Godot", StringComparison.Ordinal)),
     "The simulation must build without Godot.");
+ClockSpecs.Run();
+EpistemicSpecs.Run();
+SnapshotSlotSpecs.Run();
+WorldSpecs.Run();
+RegionalSpecs.Run();
+CommoditySpecs.Run();
+LocalTimingSpecs.Run();
+WorldKnowledgeSpecs.Run();
+CatalogSpecs.Run();
+ResourceExtractionSpecs.Run();
 var signatures = new HashSet<string>();
 var worlds = new HashSet<WorldId>();
 for (uint seed = 0; seed < 12; ++seed)
@@ -19,7 +30,8 @@ for (uint seed = 0; seed < 12; ++seed)
     Check(town.View().Journal.Length == 0, "World truth entered the player journal.");
     string before = town.SaveReplay();
     Check(!town.TryAct(PlayerAction.PresentEvidence) && !town.TryAct((PlayerAction)99), "Rejected action succeeded.");
-    Check(town.SaveReplay() == before && town.InspectEvents().Count == 5, "Rejected action mutated state.");
+    Check(town.SaveReplay() == before && town.Turn == 0 && town.InspectEvents().Count == 5,
+        "Rejected action mutated time, inputs or events.");
     Act(town, PlayerAction.AskWarden);
     Check(town.View().Journal[0].Strength == "Unverified allegation", "Accusation became fact.");
     Check(town.View().Journal.All(entry => !entry.Statement.Contains("wrapped bundle")), "The warden leaked the witness observation.");
@@ -28,20 +40,32 @@ for (uint seed = 0; seed < 12; ++seed)
     Act(town, PlayerAction.InspectLedger);
     Check(town.View().Response == TownResponse.DaroBarred, "The warden did not act as time advanced.");
     signatures.Add(town.View().Journal[2].Source + town.View().Journal[3].Statement);
+    string checkpoint = town.SaveSnapshot();
+    var snapshot = Accusation.LoadSnapshot(checkpoint);
     var restored = Accusation.LoadReplay(town.SaveReplay());
+    Check(snapshot.SaveSnapshot() == checkpoint && snapshot.FirstDivergence(restored) is null,
+        "Snapshot and independent replay diverged at the checkpoint.");
     Check(restored.World == town.World && restored.InspectEntities().SequenceEqual(town.InspectEntities()),
         "Replay changed the world or entity namespace.");
     Check(restored.InspectEvents().SequenceEqual(town.InspectEvents()), "Replay changed identities or events.");
     Check(restored.View().Journal.SequenceEqual(town.View().Journal), "Replay changed what the player knows.");
     Act(restored, PlayerAction.PresentEvidence);
+    Act(snapshot, PlayerAction.PresentEvidence);
     Act(town, PlayerAction.PresentEvidence);
     Check(restored.InspectEvents().SequenceEqual(town.InspectEvents()), "Continuing a replay diverged.");
+    Check(snapshot.FirstDivergence(town) is null, "Continuing a snapshot diverged.");
     Check(town.Finished && town.View().Response == TownResponse.DaroCleared, "Evidence failed to clear Daro.");
     Check(town.View().Choices.Length == 0 && !town.TryAct(PlayerAction.Wait), "Terminal state accepted an action.");
     var prior = new HashSet<EventId>();
     foreach (var entry in town.InspectEvents())
     {
-        Check(entry.Id.World == town.World && entities[entry.Actor.Id] == entry.Actor, "Event has an unresolved actor.");
+        Check(entry.Id.World == town.World && entities[entry.Actor].Kind == EntityKind.Actor,
+            "Event has an unresolved actor.");
+        Check(Enum.IsDefined(entry.Kind) && entry.Tick >= 0 && entry.Tick <= town.Turn,
+            "Event has an invalid kind or tick.");
+        Check(entry.Subject is null || entities.ContainsKey(entry.Subject.Value), "Event has an unresolved subject.");
+        Check(entry.Location is null || entities[entry.Location.Value].Kind == EntityKind.Place,
+            "Event has an unresolved location.");
         Check(entry.Cause is null || prior.Contains(entry.Cause.Value), "Broken causal reference.");
         Check(prior.Add(entry.Id), "Event ID was reused.");
     }
@@ -55,6 +79,18 @@ Check(Accusation.LoadReplay("""{"Version":1,"Seed":42,"Actions":[1,2,3,4]}""").F
     "Version-one fixture replay no longer loads.");
 RejectReplay("""{"Version":999,"Seed":42,"Actions":[]}""");
 RejectReplay("""{"Version":1,"Seed":42,"Actions":[4]}""");
+Check(Accusation.LoadSnapshot(unattended.SaveSnapshot()).FirstDivergence(unattended) is null,
+    "A finished no-intervention case changed on reload.");
+var wrongEvent = JsonNode.Parse(unattended.SaveSnapshot())!.AsObject();
+wrongEvent["Events"]![0]!["Header"]!["Tick"] = 2;
+RejectSnapshot(wrongEvent.ToJsonString(), "event 1 differs");
+var wrongClock = JsonNode.Parse(unattended.SaveSnapshot())!.AsObject();
+wrongClock["Clock"]!["Tick"] = 3;
+RejectSnapshot(wrongClock.ToJsonString(), "clock differs");
+RejectSnapshot("""{"Version":1}""", "invalid");
+Check(unattended.Finished && unattended.Turn == 6, "A rejected snapshot mutated the active instance.");
+Check(unattended.FirstDivergence(new Accusation(42))?.Contains("input 1") == true,
+    "Divergence did not identify the first differing input.");
 Console.WriteLine("Specification checks passed across 12 seeds.");
 
 static void RejectReplay(string json)
@@ -68,6 +104,20 @@ static void RejectReplay(string json)
         return;
     }
     throw new InvalidOperationException("Invalid replay was accepted.");
+}
+
+static void RejectSnapshot(string json, string diagnostic)
+{
+    try
+    {
+        Accusation.LoadSnapshot(json);
+    }
+    catch (InvalidDataException error)
+    {
+        Check(error.Message.Contains(diagnostic, StringComparison.Ordinal), $"Wrong snapshot diagnostic: {error.Message}");
+        return;
+    }
+    throw new InvalidOperationException("Invalid snapshot was accepted.");
 }
 
 static void Act(Accusation town, PlayerAction action) => Check(town.TryAct(action), $"Action failed: {action}");

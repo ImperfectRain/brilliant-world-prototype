@@ -2,7 +2,7 @@
   {
     "id": "BWb-0010",
     "title": "Local action-time design probe",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0030"
     ],
@@ -11,6 +11,10 @@
     "acceptance": "A fixture explains ordering for simultaneous actions and interruption and records the rule chosen in the timing contract.",
     "sources": [
       "../COMBAT_AND_TIME_MODEL.md"
+    ],
+    "evidence": [
+      "LocalTimingSpecs.Run checks frozen time without committed player input, concurrent completions, deterministic same-tick action order and interruption with elapsed time preserved.",
+      "Docs/COMBAT_AND_TIME_MODEL.md, Prototype timing decision."
     ]
   },
   {
@@ -139,7 +143,7 @@
   {
     "id": "BWb-0100",
     "title": "Definition catalog and validation",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0060"
     ],
@@ -148,6 +152,9 @@
     "acceptance": "Load the small blade catalog reproducibly. Reject duplicates, unknown references and invalid quantities before any simulation state changes.",
     "sources": [
       "../CONTENT_AND_CRAFTING.md"
+    ],
+    "evidence": [
+      "CatalogSpecs.Run loads the versioned blade recipe and verifies material/ingredient eligibility plus deterministic lookups. It rejects invalid and duplicate IDs, unknown references, nonpositive quantities, invalid properties and impossible slot bindings before exposing definitions."
     ]
   },
   {
@@ -168,7 +175,7 @@
   {
     "id": "BWb-0120",
     "title": "Recoverable disk save slots",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0050"
     ],
@@ -177,6 +184,10 @@
     "acceptance": "Round-trip a slot, preserve world namespace, recover after simulated interrupted write and reject invalid data without changing the current world.",
     "sources": [
       "../PERSISTENCE_AND_DATA.md"
+    ],
+    "evidence": [
+      "SnapshotSlotSpecs.Run and a Windows SimLab terminal playthrough passed save, restart, ignored interrupted staging, backup recovery, and explicit save-as without overwriting corrupt primary bytes.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
     ]
   },
   {

@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/BrilliantWorld.Core/BrilliantWorld.Core.csproj" />
+    <ProjectReference Include="../../tools/BrilliantWorld.SimLab/BrilliantWorld.SimLab.csproj" />
   </ItemGroup>
 </Project>

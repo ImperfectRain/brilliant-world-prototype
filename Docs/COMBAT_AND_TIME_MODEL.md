@@ -54,17 +54,23 @@ Companions should eventually support learned/agreed doctrine such as:
 
 Personality may create bounded deviations. This is not yet a finalized control UI.
 
+## Prototype timing decision
+
+The local scheduling probe uses positive whole-tick durations and one pending action per actor. A player commits an action, including an explicit wait, to permit simulation time to advance. NPC actions can overlap the player's action. Advance to the next completion tick and take the entire due batch in ascending actor ID order. Resolve it against current authoritative state in that order, so earlier completions can change a later action's prerequisites. The current probe tests scheduling and leaves action effects with the resolver.
+
+An interruption before the due tick cancels that pending action without refunding elapsed time. The scheduler removes the entire due batch before accepting another interruption or input at its tick. The probe has no wall-clock dependency and leaves action costs, reactions, simultaneous effect semantics beyond that tie rule, and final input presentation to the embodied integration.
+
 ## Unresolved Decisions — Do Not Invent Silently
 
 - exact ATB/tick formula;
 - whether actions fill gauges, consume initiative, schedule completion times, or use another equivalent model;
-- queueing and cancellation;
-- interruption rules;
+- queued follow-up actions and cancellation costs;
+- interruption triggers, effects and UI;
 - reactions/opportunity actions;
 - facing/flanking;
 - stamina/resource model;
 - movement cost granularity;
-- simultaneous resolution/tie ordering;
+- richer simultaneous resolution beyond the prototype actor-ID tie rule;
 - ranged projectile timing;
 - exact companion doctrine interface.
 

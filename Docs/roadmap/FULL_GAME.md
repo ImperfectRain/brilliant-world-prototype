@@ -22,7 +22,7 @@ The first complete release target proposed here is one coherent start-to-end arc
 | **8. Release candidate** · BWd-0100 | Qualify the pinned package on each approved target. Rehearse upgrading and recovery. | The exact build passes clean install, save, restart, completion and supported save upgrade without developer tools. |
 | **9. Launch and patch readiness** · BWd-0110 / BWd-0120 | Release the qualified artifact with approval, then operate the save and patch policy. | Artifact hashes, install/support instructions and rollback are verified. A patch rehearsal exercises an existing save under the declared compatibility policy. |
 
-**Current position:** Completing Milestone 1. *The Missing Seal* is the playable fixture. **BWa-0030** is the clock and random-stream task. **BWb-0040** tests an NPC-generated opening earlier than the formal Gate A. Keep the fixture playable as the core grows. [Development state](../DEVELOPMENT_STATE.md)
+**Current position:** The bounded deterministic kernel passed Milestone 1. Milestone 2 has working shared actions, regional reach and bounded resource extraction. **BWa-0110** adds economic cohorts. **BWb-0040** uses the new actor-specific knowledge and action records to make the next playable probe. [Development state](../DEVELOPMENT_STATE.md)
 
 ## Scope by production area
 

@@ -217,3 +217,9 @@ The following are now standalone design commitments or active hypotheses, not cl
 - PlayerProxy and longitudinal simulation validation.
 
 Do not retroactively treat these as BQ evidence. Their canonical owners are listed in `PROJECT_DOCUMENT_MAP.md`.
+
+## Standalone implementation evidence
+
+The local world model uses actor-local acquisitions with an independent diagnostic provenance trace. A nearby actor can acquire firsthand evidence of a real handoff. Retelling delivers a claim and preserves the source chain, while the listener's player-facing knowledge view hides the upstream diagnostic chain. The world snapshot derives knowledge from validated authoritative events.
+
+The transfer and secrecy ideas were reviewed against [Brilliant Questing's knowledge records, proof links, and rumor handling](https://github.com/ImperfectRain/elin-brilliant-questing/tree/d6ec65c/src/BrilliantQuesting.Core/Knowledge). The standalone implementation uses its own world identities and shared actions. No Elin runtime types or Brilliant Questing source are required. Run `EpistemicSpecs` and `WorldKnowledgeSpecs` through the Release specs runner for verification.

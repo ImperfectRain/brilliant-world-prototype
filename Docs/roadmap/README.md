@@ -8,11 +8,11 @@ Read the [full-game milestones](FULL_GAME.md) for release gates, boundaries and 
 
 ```sh
 python tools/roadmap.py ready
-python tools/roadmap.py show BWa-0030
+python tools/roadmap.py show BWa-0110
 python tools/roadmap.py check
 ```
 
-Run from the repository root with Python 3.9 or later. Pick a ready task that serves the current milestone and read its source contracts. `show` lists every direct prerequisite, open blockers, downstream consumers and testable acceptance. Start with **BWa-0030** to advance the simulation clock and random streams. **BWb-0020** is an independent desktop playtest of the current fixture.
+Run from the repository root with Python 3.9 or later. Pick a ready task that serves the current milestone and read its source contracts. `show` lists every direct prerequisite, open blockers, downstream consumers and testable acceptance. The [development handoff](../DEVELOPMENT_STATE.md) names the next practical build. **BWb-0020** is an independent desktop playtest of the current fixture.
 
 ## Workstreams
 

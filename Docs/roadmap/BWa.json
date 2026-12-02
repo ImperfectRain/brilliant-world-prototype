@@ -35,7 +35,7 @@
   {
     "id": "BWa-0030",
     "title": "Simulation clock and random streams",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0020"
     ],
@@ -45,12 +45,16 @@
     "sources": [
       "../COMBAT_AND_TIME_MODEL.md"
     ],
-    "legacy": "S00"
+    "legacy": "S00",
+    "evidence": [
+      "ClockSpecs.Run verifies deterministic integer time, stable RNG vectors, stream independence, clock/RNG token restore and overflow rejection.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
+    ]
   },
   {
     "id": "BWa-0040",
     "title": "Causal event envelope",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0020",
       "BWa-0030"
@@ -61,12 +65,16 @@
     "sources": [
       "../ACTION_SYSTEM.md"
     ],
-    "legacy": "S00"
+    "legacy": "S00",
+    "evidence": [
+      "The 12-seed fixture specs verify typed event kinds, resolvable actor/item/place IDs, earlier same-world causes, and unchanged time and trace after rejection.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
+    ]
   },
   {
     "id": "BWa-0050",
     "title": "World snapshot and replay",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0030",
       "BWa-0040"
@@ -77,12 +85,16 @@
     "sources": [
       "../SIMULATION_ONTOLOGY.md"
     ],
-    "legacy": "S00"
+    "legacy": "S00",
+    "evidence": [
+      "The 12-seed fixture specs compare restored snapshot and independently replayed continuation. Tampered tick/event data is rejected with first-divergence diagnostics. The version-one input replay remains readable.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
+    ]
   },
   {
     "id": "BWa-0060",
     "title": "Minimal world entities",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0050"
     ],
@@ -92,12 +104,16 @@
     "sources": [
       "../SIMULATION_ONTOLOGY.md"
     ],
-    "legacy": "S01"
+    "legacy": "S01",
+    "evidence": [
+      "WorldSpecs.Run round-trips actor, settlement, institution, place, relationship and item state, including unique instances sharing a definition and separate custodian/owner IDs.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
+    ]
   },
   {
     "id": "BWa-0070",
     "title": "Shared action resolution",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0060"
     ],
@@ -106,12 +122,16 @@
     "acceptance": "Run successful and rejected actions for both player and NPC IDs; compare state, cost and event consequences.",
     "sources": [
       "../ACTION_SYSTEM.md"
+    ],
+    "evidence": [
+      "WorldSpecs.Run submits wait, movement and custody handoff through the same intent path for both actors. Rejected intents leave snapshot bytes unchanged and valid transfers retain provenance.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
     ]
   },
   {
     "id": "BWa-0080",
     "title": "Regional reachability and travel",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0070"
     ],
@@ -121,12 +141,16 @@
     "sources": [
       "../IMPLEMENTATION_ROADMAP.md"
     ],
-    "legacy": "S02"
+    "legacy": "S02",
+    "evidence": [
+      "RegionalSpecs.Run proves deterministic path selection, cost changes and detours, and rejects remote exchange when closed exits strand an actor. The open passages are authoritative for the instantiated world.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
+    ]
   },
   {
     "id": "BWa-0090",
     "title": "Settlement commodity stocks",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0060"
     ],
@@ -136,12 +160,16 @@
     "sources": [
       "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
     ],
-    "legacy": "S04"
+    "legacy": "S04",
+    "evidence": [
+      "CommoditySpecs.Run checks owner/place provenance across deterministic JSON restore and verifies conservation plus zero mutation on insufficient, invalid and overflowing transfers.",
+      "Run the Release specs in tests/BrilliantWorld.Specs. See Docs/decisions/0003-deterministic-kernel-and-local-world.md for scope."
+    ]
   },
   {
     "id": "BWa-0100",
     "title": "Resource deposits and extraction",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0080",
       "BWa-0090"
@@ -152,7 +180,10 @@
     "sources": [
       "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
     ],
-    "legacy": "S03"
+    "legacy": "S03",
+    "evidence": [
+      "ResourceExtractionSpecs.Run uses timber, copper and tin in the regional model. A closed route strands an actor, successful extraction includes declared waste and exact output, invalid attempts leave state unchanged, and v1/v2 stock snapshots restore validated history and conservation."
+    ]
   },
   {
     "id": "BWa-0110",
@@ -234,7 +265,7 @@
   {
     "id": "BWa-0160",
     "title": "Actor-specific knowledge",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0040",
       "BWa-0060",
@@ -246,7 +277,10 @@
     "sources": [
       "../EPISTEMIC_MODEL.md"
     ],
-    "legacy": "S10"
+    "legacy": "S10",
+    "evidence": [
+      "WorldKnowledgeSpecs.Run compares the witness and the recipient of a false claim about the same real handoff. It exercises actor-specific follow-up, co-location, remote/stale rejection, snapshot integrity and retelling provenance. EpistemicSpecs.Run covers the separate inspected-evidence record and its privacy boundary. Player-facing documentary inspection belongs to the later verification interaction."
+    ]
   },
   {
     "id": "BWa-0170",
