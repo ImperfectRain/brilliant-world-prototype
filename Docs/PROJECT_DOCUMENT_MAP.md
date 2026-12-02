@@ -69,6 +69,10 @@ The [agentic roadmap](roadmap/README.md) owns the executable task sequence and w
 | Succession / retirement / historical continuity | `WORLD_CONTINUITY_AND_SUCCESSION.md` | LOD, epistemics, economy | long runs, continuing worlds |
 | World-to-world optimization variance | `PROCEDURAL_VARIANCE_CONTRACT.md` | economy, ecology, culture, history | world generation, replayability |
 | Places / settlement morphology / topology | `PROCEDURAL_PLACES_AND_SETTLEMENTS.md` | variance, economy, history | world generation |
+| Regional and local world realization | [World realization](WORLD_REALIZATION.md) | procedural places, actions, persistence | region, town and dungeon generation |
+| Playable mechanics and Godot integration | [Gameplay foundation](GAMEPLAY_FOUNDATION.md) | time, actions, knowledge, resolution | player intents, NPC relevance, UI |
+| Save slots and data lifecycle | [Persistence and data](PERSISTENCE_AND_DATA.md) | ontology, generation, resolution | Core snapshots, storage, scaling |
+| Content definitions and crafting execution | [Content and crafting](CONTENT_AND_CRAFTING.md) | items, materials, economy, actions | item catalog, recipe tools, inventory |
 | Player knowledge / situation graph UI | `KNOWLEDGE_UI.md` | epistemics | UI, dialogue, investigation |
 | Playable thesis proof | `THESIS_PROTOTYPE.md` | core simulation + narrative | Gate A |
 | Simulation MVP gates and scope | `IMPLEMENTATION_ROADMAP.md` | all core contracts | coding agents |

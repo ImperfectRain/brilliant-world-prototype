@@ -57,5 +57,157 @@
       "../THESIS_PROTOTYPE.md",
       "../EPISTEMIC_MODEL.md"
     ]
+  },
+  {
+    "id": "BWb-0050",
+    "title": "Seeded regional genesis",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0030",
+      "BWa-0080",
+      "BWa-0100"
+    ],
+    "scope": "Generate a reproducible three-town resource and travel graph and validate access and distinct settlement purposes.",
+    "out_of_scope": "A continent generator, terrain art and procedural world history.",
+    "acceptance": "Two seeds change geography or supply. The same seed and revision reproduce graph and IDs when generation processing order changes.",
+    "sources": [
+      "../WORLD_REALIZATION.md"
+    ]
+  },
+  {
+    "id": "BWb-0060",
+    "title": "First generated hamlet",
+    "status": "planned",
+    "depends_on": [
+      "BWb-0050",
+      "BWa-0150",
+      "BWa-0300"
+    ],
+    "scope": "Realize one persistent hamlet from geography, functional roles and a small library of reusable authored pieces.",
+    "out_of_scope": "Large towns, city building and automatic redesign of visited places.",
+    "acceptance": "A headless validator and Godot walk show an entrance linked to a notice point, useful workplace, residence and exit, with correctly bound roles.",
+    "sources": [
+      "../WORLD_REALIZATION.md"
+    ]
+  },
+  {
+    "id": "BWb-0070",
+    "title": "First generated ruin",
+    "status": "planned",
+    "depends_on": [
+      "BWb-0050",
+      "BWa-0300"
+    ],
+    "scope": "Realize a ruin grammar with two distinct feasible approaches, optional content and a viable exit.",
+    "out_of_scope": "Full dungeon library, lock-and-key variety and complex procedural plot.",
+    "acceptance": "A fixed seed suite resolves both approaches including their prerequisites, validates capacity bounds and reproduces the realized layout.",
+    "sources": [
+      "../WORLD_REALIZATION.md"
+    ]
+  },
+  {
+    "id": "BWb-0080",
+    "title": "Playable NPC consequence",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0350",
+      "BWb-0110"
+    ],
+    "scope": "Surface one meaningful NPC decision through local actions, news or changed access and preserve its effect when the player leaves.",
+    "out_of_scope": "General salience tuning, broad NPC professions and omniscient alerts.",
+    "acceptance": "Paired play runs with and without intervention explain the visible difference through goals, knowledge, actions and valid information carriers.",
+    "sources": [
+      "../GAMEPLAY_FOUNDATION.md"
+    ]
+  },
+  {
+    "id": "BWb-0090",
+    "title": "Player interface shell",
+    "status": "planned",
+    "depends_on": [
+      "BWb-0110",
+      "BWa-0340",
+      "BWb-0100"
+    ],
+    "scope": "Wire context actions, inventory/equipment, recipe prompt, and a journal entry view from Core into Godot. Reserve a clear slot UI entry point.",
+    "out_of_scope": "Visual polish, complete accessibility certification and an encyclopedia.",
+    "acceptance": "Keyboard and mouse reach each surface in a visible test. Submitted actions revalidate in Core, and private facts never appear in the player projection.",
+    "sources": [
+      "../GAMEPLAY_FOUNDATION.md"
+    ]
+  },
+  {
+    "id": "BWb-0100",
+    "title": "Definition catalog and validation",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0060"
+    ],
+    "scope": "Introduce versioned material, item and recipe data with stable IDs, quantities, typed properties and minimal cross-reference validation.",
+    "out_of_scope": "Mod distribution, full catalog and recipe balancing.",
+    "acceptance": "Load the small blade catalog reproducibly. Reject duplicates, unknown references and invalid quantities before any simulation state changes.",
+    "sources": [
+      "../CONTENT_AND_CRAFTING.md"
+    ]
+  },
+  {
+    "id": "BWb-0110",
+    "title": "Embodied player intent and feedback",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0300",
+      "BWa-0310"
+    ],
+    "scope": "Bind isometric movement and context selection to actor/target IDs, and project legal options, timing and player-safe outcomes.",
+    "out_of_scope": "All combat controls, remapping UI design and graphical polish.",
+    "acceptance": "A player moves, observes and transfers an item through the same rules as an NPC; a rejected target changes no time, and valid failure exposes its consequence.",
+    "sources": [
+      "../GAMEPLAY_FOUNDATION.md"
+    ]
+  },
+  {
+    "id": "BWb-0120",
+    "title": "Recoverable disk save slots",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0050"
+    ],
+    "scope": "Write and load versioned slot files, validated staging and last-good recovery; expose minimal user-facing slot controls.",
+    "out_of_scope": "Cloud sync, multi-writer support and a database.",
+    "acceptance": "Round-trip a slot, preserve world namespace, recover after simulated interrupted write and reject invalid data without changing the current world.",
+    "sources": [
+      "../PERSISTENCE_AND_DATA.md"
+    ]
+  },
+  {
+    "id": "BWb-0130",
+    "title": "Indexed state and scale baselines",
+    "status": "planned",
+    "depends_on": [
+      "BWa-0220",
+      "BWa-0050"
+    ],
+    "scope": "Measure due work, spatial and ownership lookups, resident simulation and persistence at representative loads. Record a reproducible baseline.",
+    "out_of_scope": "Fixed production performance claims and speculative storage migrations.",
+    "acceptance": "Publish seed, workload, hardware, action/advance time, memory, entity counts, save size and load time. Separate authority from disposable caches.",
+    "sources": [
+      "../PERSISTENCE_AND_DATA.md"
+    ]
+  },
+  {
+    "id": "BWb-0140",
+    "title": "Generated place save continuity",
+    "status": "planned",
+    "depends_on": [
+      "BWb-0060",
+      "BWb-0070",
+      "BWb-0120"
+    ],
+    "scope": "Persist realized plans and authoritative edits in the town and ruin; maintain location, item and occupant references across unload and reload.",
+    "out_of_scope": "Whole-world chunk format and general map editing tools.",
+    "acceptance": "Change an affordance, container or placement via an action. Reload with a changed generator default and prove saved topology and references remain intact.",
+    "sources": [
+      "../WORLD_REALIZATION.md"
+    ]
   }
 ]

@@ -7,7 +7,9 @@ public enum TownResponse { Investigating, DaroBarred, DaroCleared }
 public sealed record Choice(PlayerAction Action, string Label);
 public sealed record JournalEntry(string Statement, string Source, string Strength);
 public sealed record PlayerView(int Turn, TownResponse Response, Choice[] Choices, JournalEntry[] Journal);
-public sealed record WorldEvent(int Id, int Turn, string Kind, string Actor, string Detail, int? Cause);
+public sealed record WorldEvent(
+    EventId Id, int Turn, string Kind, IdentifiedEntity Actor, string Detail, EventId? Cause,
+    EntityId? Subject = null, EntityId? Location = null);
 public sealed record ReplayFile(int Version, uint Seed, PlayerAction[] Actions);
 
 /// <summary>A bounded fixture for the action, observation, claim and consequence pipeline.</summary>
@@ -16,39 +18,64 @@ public sealed class Accusation
     public const int LastTurn = 6;
     private const int ReplayVersion = 1;
     private readonly uint _seed;
-    private readonly string _carrier;
-    private readonly string _witness;
+    private readonly IdentifiedEntity _carrier;
+    private readonly IdentifiedEntity _witness;
+    private readonly IdentifiedEntity[] _entities;
     private readonly List<PlayerAction> _inputs = [];
     private readonly List<WorldEvent> _events = [];
     private readonly List<JournalEntry> _journal = [];
-    private readonly int _claimId;
-    private readonly int _observationId;
-    private readonly int _ledgerId;
-    private readonly int _wardenBeliefId;
-    private int? _verifiedId;
+    private readonly EventId _claimId;
+    private readonly EventId _observationId;
+    private readonly EventId _ledgerId;
+    private readonly EventId _wardenBeliefId;
+    private EventId? _verifiedId;
     private TownResponse _response;
 
     public Accusation(uint seed)
     {
         _seed = seed;
-        // Stable fixture selection. A full simulation RNG is a later S00 deliverable.
+        World = new WorldId(new Guid(unchecked((int)seed), 0x4257, 1, 0x4d, 0x53, 0, 0, 0, 0, 0, 1));
+        // The fixture uses fixed slots. Variant selection must never renumber the cast.
+        _entities =
+        [
+            Entity(Slot.Player, EntityKind.Actor, "player"),
+            Entity(Slot.Warden, EntityKind.Actor, "warden"),
+            Entity(Slot.Orrin, EntityKind.Actor, "Orrin"),
+            Entity(Slot.Clerk, EntityKind.Actor, "ferry clerk"),
+            Entity(Slot.Nera, EntityKind.Actor, "Nera"),
+            Entity(Slot.Iven, EntityKind.Actor, "Iven"),
+            Entity(Slot.Toma, EntityKind.Actor, "Toma"),
+            Entity(Slot.Sela, EntityKind.Actor, "Sela"),
+            Entity(Slot.Mara, EntityKind.Actor, "Mara"),
+            Entity(Slot.Daro, EntityKind.Actor, "Daro"),
+            Entity(Slot.Storehouse, EntityKind.Place, "storehouse"),
+            Entity(Slot.Ferry, EntityKind.Place, "ferry"),
+            Entity(Slot.Seal, EntityKind.Item, "Mara's seal")
+        ];
         (_carrier, _witness) = (seed % 3) switch
         {
-            0 => ("Nera", "Toma"),
-            1 => ("Iven", "Toma"),
-            _ => ("Nera", "Sela")
+            0 => (Find(Slot.Nera), Find(Slot.Toma)),
+            1 => (Find(Slot.Iven), Find(Slot.Toma)),
+            _ => (Find(Slot.Nera), Find(Slot.Sela))
         };
-        int transfer = Record("transfer", _carrier, "Mara's seal moved from the storehouse to the ferry chest.");
-        _observationId = Record("observation", _witness, $"Saw {_carrier} carry a wrapped bundle toward the ferry.", transfer);
-        _ledgerId = Record("trace", "ferry clerk", $"A seal deposit was signed by {_carrier}.", transfer);
-        _claimId = Record("claim", "Orrin", "Claims that Daro took the seal; Orrin is owed money by Daro.");
-        _wardenBeliefId = Record("belief", "warden", "Treats Orrin's accusation as credible.", _claimId);
+        EventId transfer = Record("transfer", _carrier, "Mara's seal moved from the storehouse to the ferry chest.",
+            subject: Find(Slot.Seal).Id, location: Find(Slot.Storehouse).Id);
+        _observationId = Record("observation", _witness, $"Saw {_carrier.Name} carry a wrapped bundle toward the ferry.",
+            transfer, location: Find(Slot.Storehouse).Id);
+        _ledgerId = Record("trace", Find(Slot.Clerk), $"A seal deposit was signed by {_carrier.Name}.", transfer,
+            Find(Slot.Seal).Id, Find(Slot.Ferry).Id);
+        _claimId = Record("claim", Find(Slot.Orrin), "Claims that Daro took the seal; Orrin is owed money by Daro.",
+            subject: Find(Slot.Daro).Id);
+        _wardenBeliefId = Record("belief", Find(Slot.Warden), "Treats Orrin's accusation as credible.", _claimId);
     }
+
+    public WorldId World { get; }
 
     public int Turn => _inputs.Count;
     public bool Finished => Turn == LastTurn || _response == TownResponse.DaroCleared;
 
     // Debug inspection is for SimLab. Player clients consume View() only.
+    public IReadOnlyList<IdentifiedEntity> InspectEntities() => Array.AsReadOnly(_entities);
     public IReadOnlyList<WorldEvent> InspectEvents() => _events.AsReadOnly();
 
     public PlayerView View()
@@ -66,25 +93,25 @@ public sealed class Accusation
             return false;
 
         _inputs.Add(action);
-        Record("action", "player", Label(action));
+        Record("action", Find(Slot.Player), Label(action));
         switch (action)
         {
             case PlayerAction.AskWarden:
                 Learn("Daro took Mara's seal.", "Warden, repeating Orrin", "Unverified allegation", _claimId);
-                Learn($"{_witness} was near the storehouse that morning.", "Warden", "Witness lead", _observationId);
+                Learn($"{_witness.Name} was near the storehouse that morning.", "Warden", "Witness lead", _observationId);
                 break;
             case PlayerAction.AskWitness:
-                Learn($"Saw {_carrier} carry a wrapped bundle toward the ferry.", _witness,
+                Learn($"Saw {_carrier.Name} carry a wrapped bundle toward the ferry.", _witness.Name,
                     "Firsthand, contents unknown", _observationId);
                 break;
             case PlayerAction.InspectLedger:
-                Learn($"{_carrier} signed a deposit for Mara's seal.", "Ferry ledger",
+                Learn($"{_carrier.Name} signed a deposit for Mara's seal.", "Ferry ledger",
                     "Documentary evidence", _ledgerId);
                 _verifiedId = _events[^1].Id;
                 break;
             case PlayerAction.PresentEvidence:
-                int submission = Record("submission", "player", "Showed the warden the signed deposit.", _verifiedId);
-                Record("belief", "warden", "Withdraws belief in the accusation after seeing the entry.", submission);
+                EventId submission = Record("submission", Find(Slot.Player), "Showed the warden the signed deposit.", _verifiedId);
+                Record("belief", Find(Slot.Warden), "Withdraws belief in the accusation after seeing the entry.", submission);
                 _response = TownResponse.DaroCleared;
                 Learn("Daro is cleared and can work at the ferry.", "Warden", "Public decision", _events[^1].Id);
                 break;
@@ -93,7 +120,7 @@ public sealed class Accusation
         if (Turn >= 3 && _response == TownResponse.Investigating)
         {
             _response = TownResponse.DaroBarred;
-            int decision = Record("restriction", "warden", "Bars Daro from working at the ferry.", _wardenBeliefId);
+            EventId decision = Record("restriction", Find(Slot.Warden), "Bars Daro from working at the ferry.", _wardenBeliefId);
             Learn("Daro has been barred from working at the ferry.", "Public notice", "Public decision", decision);
         }
 
@@ -125,23 +152,37 @@ public sealed class Accusation
         _ => false
     };
 
-    private void Learn(string statement, string source, string strength, int cause)
+    private void Learn(string statement, string source, string strength, EventId cause)
     {
         _journal.Add(new(statement, source, strength));
-        Record("learned", "player", statement, cause);
+        Record("learned", Find(Slot.Player), statement, cause);
     }
 
-    private int Record(string kind, string actor, string detail, int? cause = null)
+    private EventId Record(string kind, IdentifiedEntity actor, string detail, EventId? cause = null,
+        EntityId? subject = null, EntityId? location = null)
     {
-        int id = _events.Count + 1;
-        _events.Add(new(id, Turn, kind, actor, detail, cause));
+        var id = new EventId(World, _events.Count + 1);
+        _events.Add(new(id, Turn, kind, actor, detail, cause, subject, location));
         return id;
+    }
+
+    private IdentifiedEntity Entity(Slot slot, EntityKind kind, string name) =>
+        new(new EntityId(World, (int)slot), kind, name);
+
+    private IdentifiedEntity Find(Slot slot) =>
+        Array.Find(_entities, entity => entity.Id.LocalId == (int)slot)
+        ?? throw new InvalidOperationException($"Missing fixture entity {slot}.");
+
+    private enum Slot
+    {
+        Player = 1, Warden = 2, Orrin = 3, Clerk = 4, Nera = 5, Iven = 6,
+        Toma = 7, Sela = 8, Mara = 9, Daro = 10, Storehouse = 11, Ferry = 12, Seal = 13
     }
 
     private string Label(PlayerAction action) => action switch
     {
         PlayerAction.AskWarden => "Ask the warden why Daro is under suspicion",
-        PlayerAction.AskWitness => $"Ask {_witness} what they saw at the storehouse",
+        PlayerAction.AskWitness => $"Ask {_witness.Name} what they saw at the storehouse",
         PlayerAction.InspectLedger => "Follow the witness's lead and inspect the ferry ledger",
         PlayerAction.PresentEvidence => "Show the signed entry to the warden",
         PlayerAction.Wait => "Let an hour pass",

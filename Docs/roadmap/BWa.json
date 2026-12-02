@@ -18,7 +18,7 @@
   {
     "id": "BWa-0020",
     "title": "Stable world and entity identity",
-    "status": "planned",
+    "status": "done",
     "depends_on": [],
     "scope": "Introduce deterministic world-scoped IDs for actors, places, items and events; apply them to the existing fixture.",
     "out_of_scope": "A generalized entity store or world generation.",
@@ -26,7 +26,11 @@
     "sources": [
       "../SIMULATION_ONTOLOGY.md"
     ],
-    "legacy": "S00"
+    "legacy": "S00",
+    "evidence": [
+      "Run dotnet run --project tests/BrilliantWorld.Specs --configuration Release. Twelve seeds pass fresh-run and restored-run identity comparison, cross-world namespace separation for distinct fixture seeds, causal references, and the version-one replay fixture.",
+      "See Docs/decisions/0002-world-scoped-identity.md for allocation and compatibility."
+    ]
   },
   {
     "id": "BWa-0030",
@@ -406,7 +410,9 @@
       "BWa-0220",
       "BWa-0230",
       "BWa-0240",
-      "BWa-0250"
+      "BWa-0250",
+      "BWb-0050",
+      "BWb-0130"
     ],
     "scope": "Run the three-town tin dependency benchmark with a supply disruption, multiresolution actors and long-run continuity.",
     "out_of_scope": "A formal playable thesis pass or a release commitment.",
@@ -468,7 +474,8 @@
     "status": "planned",
     "depends_on": [
       "BWa-0120",
-      "BWa-0310"
+      "BWa-0310",
+      "BWb-0100"
     ],
     "scope": "Add only the materials, items and component recipe needed by the thesis; make property inheritance inspectable.",
     "out_of_scope": "The broader production catalog and magic/alchemy.",
@@ -534,7 +541,8 @@
     "status": "planned",
     "depends_on": [
       "BWa-0210",
-      "BWa-0350"
+      "BWa-0350",
+      "BWb-0080"
     ],
     "scope": "Create a small authored library that recognizes the accusation's conditions, casts roles and delivers leads through speakers or a notice board.",
     "out_of_scope": "Autonomous prose generation and any attempt to surface hidden truth directly.",
@@ -551,7 +559,8 @@
     "depends_on": [
       "BWa-0310",
       "BWa-0340",
-      "BWa-0370"
+      "BWa-0370",
+      "BWb-0090"
     ],
     "scope": "Cluster people, claims, evidence and known leads. Integrate two causally distinct player investigations and at least one consequence of failure.",
     "out_of_scope": "A raw knowledge graph, full wiki, and many story templates.",
@@ -569,7 +578,9 @@
       "BWa-0320",
       "BWa-0330",
       "BWa-0360",
-      "BWa-0370"
+      "BWa-0370",
+      "BWb-0060",
+      "BWb-0070"
     ],
     "scope": "Build the thesis-sized town, connected wilderness, site, persistent home/room, creature set and one local ecological/calamity pressure.",
     "out_of_scope": "Procedurally generated cities, multi-region economies and production art.",
@@ -604,7 +615,8 @@
       "BWa-0380",
       "BWa-0390",
       "BWa-0400",
-      "BWb-0030"
+      "BWb-0030",
+      "BWb-0140"
     ],
     "scope": "Run formal Gate A playtests and relevant causal, resolution and runtime proofs against the canonical thesis requirements.",
     "out_of_scope": "World expansion, content quotas and a release-date commitment.",

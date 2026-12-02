@@ -12,5 +12,7 @@ Local verification covers three starting configurations across 12 seeds, determi
 
 Use the [agentic roadmap](roadmap/README.md) for task status, dependencies and acceptance evidence. Use this handoff for the next practical step. Put stable cross-system decisions in `Docs/decisions/` and find detailed ownership through the [project document map](PROJECT_DOCUMENT_MAP.md).
 
-- Start **BWa-0020** for stable entity identities. The existing fixture remains the playable check while the core acquires its production primitives.
+- **BWa-0020** is complete. The fixture uses world-scoped actor, place, item and event IDs. Version-one replay remains readable.
+- Start **BWa-0030** for the deterministic clock and random streams. Snapshot/replay and the shared world model follow.
+- Implementation contracts for generated places, player and NPC actions, UI, saves, and crafting are linked from the roadmap. The associated foundation cards define the first fixtures and their blockers.
 - **BWb-0020** can run independently. Ask what the player knew firsthand, who passed on the accusation, and which decision changed the result.
