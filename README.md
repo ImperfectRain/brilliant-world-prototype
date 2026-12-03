@@ -35,6 +35,14 @@ dotnet run --project tools/BrilliantWorld.SimLab -- --production 42 closed-tin-r
 
 Use `missing-tin` to leave tin at its worksite. The closed-route run retains the dispatched tin in transit.
 
+### Manage Copper Reach
+
+```sh
+dotnet run --project tools/BrilliantWorld.SimLab -- --settlement 42 --slot settlement.json
+```
+
+Enter `deny` then `advance` to hold tin shipments at their source. Enter `allow` then `advance` to reopen shipments. The terminal shows tin and bronze stock and explains what the smithy could make. Enter `s` to save and `q` to quit. Repeat the launch command to resume. Without `--slot`, use `s <new-path>` to start a save.
+
 ## Godot client
 
 Use [Godot 4.7.2 .NET](https://godotengine.org/download/archive/4.7.2-stable/) and the .NET 10 SDK. Open `src/BrilliantWorld.Godot/project.godot` and press F5. The engine-independent simulation is shared with the terminal.

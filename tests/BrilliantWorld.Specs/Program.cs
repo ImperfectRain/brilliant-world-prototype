@@ -20,6 +20,8 @@ CommodityProductionSpecs.Run();
 RegionalProductionSpecs.Run();
 RegionalShipmentSpecs.Run();
 EconomicResolutionSpecs.Run();
+InstitutionalAccessSpecs.Run();
+SettlementSessionSpecs.Run();
 var signatures = new HashSet<string>();
 var worlds = new HashSet<WorldId>();
 for (uint seed = 0; seed < 12; ++seed)

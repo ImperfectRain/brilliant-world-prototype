@@ -228,5 +228,41 @@
     "sources": [
       "../WORLD_REALIZATION.md"
     ]
+  },
+  {
+    "id": "BWb-0150",
+    "title": "Persistent settlement management loop",
+    "status": "done",
+    "depends_on": [
+      "BWa-0150",
+      "BWb-0120"
+    ],
+    "scope": "Play as the Copper Reach permit controller in SimLab, advance the shared simulation and save or resume a bounded management session.",
+    "out_of_scope": "General municipal administration, continuous background simulation, standalone world migration, and graphical management UX.",
+    "acceptance": "From a real terminal save, deny tin and observe retained source stock and absent output. Restart, grant access, advance and observe deliveries, smithing, and repair demand. Verify deterministic continuation, previous inventory use during a later closure, and backup recovery.",
+    "sources": [
+      "../ECONOMY_AND_RESOURCE_CIRCULATION.md",
+      "../PERSISTENCE_AND_DATA.md"
+    ],
+    "evidence": [
+      "Release specs exercise seeds 42 and 43, actor attribution, byte-for-byte replay, corrupted saves and the session cap. SimLab seed 42 CLI saved two stranded tin at turn one, delivered four on the reopened route at turn two, made three bronze and used one for repairs. Recovery loaded the previous valid slot.",
+      "Docs/decisions/0006-persistent-settlement-management.md records format, rules, and boundaries."
+    ]
+  },
+  {
+    "id": "BWb-0160",
+    "title": "Godot settlement management interface",
+    "status": "planned",
+    "depends_on": [
+      "BWb-0150",
+      "BWa-0010"
+    ],
+    "scope": "Expose Copper Reach's existing management commands and save/reload in a Godot view with a readable chain from permit to stock and output.",
+    "out_of_scope": "New simulation writers, a world map editor, multiple managed settlements, and final presentation.",
+    "acceptance": "A Godot smoke exercises deny, advance, save, reopen, grant and restored advance. A visible play session can tell a dispatch held at the source from a smithy still running on stocked tin.",
+    "sources": [
+      "../GAMEPLAY_FOUNDATION.md",
+      "../PERSISTENCE_AND_DATA.md"
+    ]
   }
 ]

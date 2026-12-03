@@ -71,31 +71,18 @@ public static class RegionalProduction
             deliveries.Add(new(town.Worker.Id, departure, region.World.Tick, movement, delivered));
         }
 
-        CommodityProduction fuelBatch = ProduceRequired(region.Stocks, smithy, "base:make-fuel",
-            [new(Timber, 2)], [new(Fuel, 1)]);
+        if (!RegionalRecipes.TryMakeFuel(region.Stocks, smithy, out var fuelBatch) || fuelBatch is null)
+            throw new InvalidOperationException("The expected production step failed: base:make-fuel.");
         CommodityProduction? diversion = shortage == ProductionShortage.MissingFuel
             ? ProduceRequired(region.Stocks, smithy, "base:heat-workshop", [new(Fuel, 1)], [])
             : null;
 
-        CommodityAmount[] required = [new(CopperOre, 2), new(TinOre, 1), new(Fuel, 1)];
-        CommodityId? missingInput = null;
-        foreach (CommodityAmount input in required)
-        {
-            if (region.Stocks.Quantity(smithy, input.Commodity) >= input.Quantity)
-                continue;
-            missingInput = input.Commodity;
-            break;
-        }
+        bool smelted = RegionalRecipes.TrySmelt(region.Stocks, smithy, out var bronzeBatch, out var missingInput);
+        CommodityProduction? repairDemand = null;
+        if (smelted && !RegionalRecipes.TryRepair(region.Stocks, smithy, out repairDemand))
+            throw new InvalidOperationException("The expected production step failed: base:repair-tools.");
 
-        bool smelted = region.Stocks.TryProduce(smithy, "base:smelt-bronze", required,
-            [new(Bronze, 3)], out var bronzeBatch);
-        if (smelted != (missingInput is null))
-            throw new InvalidOperationException("The foundry result disagreed with the committed input stock.");
-
-        CommodityProduction? repairDemand = smelted
-            ? ProduceRequired(region.Stocks, smithy, "base:repair-tools", [new(Bronze, 1)], [])
-            : null;
-        return new(region, shortage, smithy, deliveries.AsReadOnly(), fuelBatch, diversion,
+        return new(region, shortage, smithy, deliveries.AsReadOnly(), fuelBatch.Value, diversion,
             bronzeBatch, repairDemand, missingInput, shipment);
     }
 

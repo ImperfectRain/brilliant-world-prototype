@@ -266,7 +266,7 @@
   {
     "id": "BWa-0150",
     "title": "Ownership and institutional access",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0140"
     ],
@@ -276,7 +276,10 @@
     "sources": [
       "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
     ],
-    "legacy": "S09"
+    "legacy": "S09",
+    "evidence": [
+      "InstitutionalAccessSpecs.Run verifies owner-scoped permit changes, tick attribution, rejection before source debit, and real tin delivery after grant. SettlementSessionSpecs.Run proves the visible effect on the smithy."
+    ]
   },
   {
     "id": "BWa-0160",

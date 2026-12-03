@@ -1,6 +1,9 @@
 using BrilliantWorld.Core;
 using BrilliantWorld.SimLab;
 
+if (args.Length > 0 && args[0] == "--settlement")
+    return SettlementConsole.Run(args);
+
 if (args.Length > 0 && args[0] == "--production")
     return ProductionProbe.Run(args);
 

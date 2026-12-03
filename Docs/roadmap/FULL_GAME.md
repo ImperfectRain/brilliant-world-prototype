@@ -22,7 +22,7 @@ The first complete release target proposed here is one coherent start-to-end arc
 | **8. Release candidate** · BWd-0100 | Qualify the pinned package on each approved target. Rehearse upgrading and recovery. | The exact build passes clean install, save, restart, completion and supported save upgrade without developer tools. |
 | **9. Launch and patch readiness** · BWd-0110 / BWd-0120 | Release the qualified artifact with approval, then operate the save and patch policy. | Artifact hashes, install/support instructions and rollback are verified. A patch rehearsal exercises an existing save under the declared compatibility policy. |
 
-**Current position:** Milestone 2 now demonstrates real bronze production, conserved work across representation changes, and a route closure that delays tin and stops the smithy. **BWa-0150** introduces controlled access. **BWb-0020** remains the visible player check. [Development state](../DEVELOPMENT_STATE.md)
+**Current position:** Milestone 2 now includes a bounded settlement management session with institutional dispatch control and replay-verified saves. It runs in SimLab over the regional economy. **BWb-0160** brings management to Godot. **BWb-0020** remains the visible investigation playtest. [Development state](../DEVELOPMENT_STATE.md)
 
 ## Scope by production area
 
