@@ -8,12 +8,13 @@ The seeded regional fixture now contains forestry, copper and tin settlements. E
 
 See the [agentic roadmap](roadmap/README.md) for completed work and evidence and the [full-game roadmap](roadmap/FULL_GAME.md) for gates and release scope. [Decision 0004](decisions/0004-generated-opening-and-regional-supply.md) records the shared interfaces.
 
+The regional economy now includes atomic fuel and bronze batches, repair and heating demand, conserved mid-shift labor representation and timed tin shipments. SimLab can show a successful delivery and a shipment delayed by a closed route. See [decision 0005](decisions/0005-stock-production-and-shipments.md) and the [README](../README.md).
+
 ## Next integration agenda
 
-1. **BWa-0120, production and demand.** Convert timber, copper and tin into fuel and bronze in the existing ledger. Define an atomic input/output/waste operation with a replay record. Add a paired missing-tin or missing-fuel run before building the trade layer.
-2. **BWb-0020, visible playtest.** Compare seeds 42 and 44 with a fresh desktop player. Ask what was firsthand, what was a claim, and where evidence came from. Record the observed comprehension and any UI blockers.
-3. **BWa-0130 then BWa-0140, economic fidelity and trade.** Use the production ledger directly. Once stocks and labor conserve across resolution changes, move a real shortage along a route and trace its effects.
-4. **BWa-0340 and BWa-0350, shared evidence and NPC choices.** The playable probe clears one prerequisite for the larger case. The embodied action-time and NPC decision gates come first. The next case integration should bind investigators to real settlement IDs and make documentary evidence a world interaction.
-5. **BWb-0060 and BWb-0070, realized hamlet and ruin.** Regional genesis supplies stable place anchors. The hamlet still awaits institutional access and embodied actions; the ruin awaits embodied actions. Use the generated region instead of introducing another terrain or identity model.
+1. **BWa-0150, ownership and institutional access.** Put a controller and a changeable rule on a resource or trade route. Prove that a denied shipment keeps its cargo at the source, and grant restores access with a traceable decision.
+2. **BWa-0180, shipment embodiment.** Materialize pending cargo and its identified carriers in the existing world, then return to coarse travel. Persist the active booking and protect cargo identity across restoration.
+3. **BWa-0190, renewable resource feedback.** Accrue one deterministic recovery process against a real depleted deposit, and show its effect on an extraction shift. Keep the accounting explicit before tying it to larger history.
+4. **BWb-0020, visible playtest.** Compare Missing Seal seeds 42 and 44 with a fresh desktop player. Record whether they distinguish firsthand information, accusation and evidence.
 
 For parallel work, agree on the owning world/ledger interfaces before changing writers. Cross-lane proof belongs in the main specs runner and should drive the same public calls as the client or SimLab.

@@ -8,7 +8,7 @@ internal static class RegionalGenesisSpecs
         var first = RegionalGenesis.Generate(42);
         var reordered = RegionalGenesis.Generate(42,
             [RegionalTownPurpose.TinMining, RegionalTownPurpose.Forestry, RegionalTownPurpose.CopperMining]);
-        Check(first.Revision == 1 && first.Seed == 42 && first.Towns.Count == 3,
+        Check(first.Revision == 2 && first.Seed == 42 && first.Towns.Count == 3,
             "Genesis returned the wrong revision, seed or town count.");
         Check(first.Towns.SequenceEqual(reordered.Towns)
             && first.World.SaveSnapshot() == reordered.World.SaveSnapshot()

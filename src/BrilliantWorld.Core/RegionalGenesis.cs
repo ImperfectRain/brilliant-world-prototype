@@ -6,7 +6,10 @@ public enum RegionalTownPurpose { Forestry = 1, CopperMining, TinMining }
 
 public sealed record GeneratedRegionalTown(
     RegionalTownPurpose Purpose, WorldSettlement Settlement, WorldPlace Town, WorldPlace Worksite,
-    WorldActor Worker, WorldItem Tool, StockAccount TownStock, StockAccount Stock, ResourceDeposit Deposit);
+    WorldActor Worker, WorldItem Tool, StockAccount TownStock, StockAccount Stock, ResourceDeposit Deposit)
+{
+    public StockAccount TransitStock => new(Worker.Id, Worksite.Id);
+}
 
 public sealed record RegionalGenesisResult(
     ulong Seed, int Revision, WorldModel World, RegionalGraph Graph, CommodityStocks Stocks,
@@ -15,7 +18,7 @@ public sealed record RegionalGenesisResult(
 /// <summary>A small seeded supply region. Purpose slots own identities; named streams own variation.</summary>
 public static class RegionalGenesis
 {
-    public const int Revision = 1;
+    public const int Revision = 2;
 
     private static readonly TownDefinition[] Definitions =
     [
@@ -86,8 +89,8 @@ public static class RegionalGenesis
             [.. orderedTowns.Select(town => town.Tool)], [.. orderedTowns.Select(town => town.Settlement)],
             [], [], graph.OpenPassages(), []));
         CommodityStocks stocks = CommodityStocks.Create(world,
-            orderedTowns.SelectMany(town => new[] { town.TownStock, town.Stock }), [],
-            orderedTowns.Select(town => town.Deposit));
+            orderedTowns.SelectMany(town => new[] { town.TownStock, town.Stock, town.TransitStock }), [],
+            orderedTowns.Select(town => town.Deposit), orderedTowns.Select(town => town.TransitStock));
         return new(seed, Revision, world, graph, stocks, Array.AsReadOnly(orderedTowns));
     }
 

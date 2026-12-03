@@ -1,6 +1,9 @@
 using BrilliantWorld.Core;
 using BrilliantWorld.SimLab;
 
+if (args.Length > 0 && args[0] == "--production")
+    return ProductionProbe.Run(args);
+
 if (args.Length > 0 && args[0] == "--region")
 {
     if (args.Length == 2 && ulong.TryParse(args[1], out ulong regionSeed))

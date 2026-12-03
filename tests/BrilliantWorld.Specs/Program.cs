@@ -16,6 +16,10 @@ ResourceExtractionSpecs.Run();
 MissingSealOpeningSpecs.Run();
 RegionalGenesisSpecs.Run();
 EconomicCohortSpecs.Run();
+CommodityProductionSpecs.Run();
+RegionalProductionSpecs.Run();
+RegionalShipmentSpecs.Run();
+EconomicResolutionSpecs.Run();
 var signatures = new HashSet<string>();
 var worlds = new HashSet<WorldId>();
 for (uint seed = 0; seed < 12; ++seed)

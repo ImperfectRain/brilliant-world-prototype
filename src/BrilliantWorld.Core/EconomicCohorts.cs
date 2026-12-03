@@ -9,7 +9,8 @@ public sealed record ExtractionCohort(EntityId Id, EntityId Settlement, string O
 
 public enum CohortWorkStatus
 {
-    Produced, UnknownCohort, NoLabor, NoAccess, NoTools, Depleted, AlreadyWorked, StockRejected
+    Produced, UnknownCohort, NoLabor, NoAccess, NoTools, Depleted, AlreadyWorked, StockRejected,
+    ShiftPending, ShiftNotReady, NoScheduledShift
 }
 
 public sealed record CohortWorkResult(EntityId Cohort, CohortWorkStatus Status, ResourceExtraction? Extraction = null);
@@ -17,7 +18,7 @@ public sealed record CohortWorkResult(EntityId Cohort, CohortWorkStatus Status, 
 /// <summary>
 /// A bounded economic shift at the current committed world tick. Only the stock ledger writes reserves or output.
 /// </summary>
-public sealed class EconomicCohorts
+public sealed partial class EconomicCohorts
 {
     private readonly WorldModel _world;
     private readonly CommodityStocks _stocks;
@@ -85,12 +86,17 @@ public sealed class EconomicCohorts
     public CohortWorkResult[] WorkAll() =>
         [.. _cohorts.Keys.OrderBy(id => id.LocalId).Select(Work)];
 
-    public CohortWorkResult Work(EntityId id)
+    public CohortWorkResult Work(EntityId id) =>
+        _cohorts.TryGetValue(id, out ExtractionCohort? cohort) && _stocks.HasPendingShift(cohort.Lead)
+            ? new(id, CohortWorkStatus.ShiftPending)
+            : WorkCore(id);
+
+    private CohortWorkResult WorkCore(EntityId id, PendingEconomicShift? shift = null)
     {
         if (!_cohorts.TryGetValue(id, out ExtractionCohort? cohort))
             return new(id, CohortWorkStatus.UnknownCohort);
 
-        long laborBatches = (long)cohort.Workers * cohort.Capability / cohort.LaborPerBatch;
+        long laborBatches = AllocateLabor(cohort).TotalCapability / cohort.LaborPerBatch;
         if (laborBatches == 0)
             return new(id, CohortWorkStatus.NoLabor);
 
@@ -110,9 +116,10 @@ public sealed class EconomicCohorts
             return new(id, CohortWorkStatus.NoTools);
 
         long batches = Math.Min(reserveBatches, Math.Min(laborBatches, toolBatches));
-        return _stocks.TryExtract(cohort.Lead, cohort.Deposit, cohort.Destination, batches, out var extraction)
-            ? new(id, CohortWorkStatus.Produced, extraction)
-            : new(id, CohortWorkStatus.StockRejected);
+        bool produced = shift is { } reserved
+            ? _stocks.TryExtractScheduled(this, reserved, cohort.Deposit, cohort.Destination, batches, out var extraction)
+            : _stocks.TryExtract(cohort.Lead, cohort.Deposit, cohort.Destination, batches, out extraction);
+        return produced ? new(id, CohortWorkStatus.Produced, extraction) : new(id, CohortWorkStatus.StockRejected);
     }
 
     private bool AlreadyWorked(EntityId lead)

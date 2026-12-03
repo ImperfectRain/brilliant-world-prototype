@@ -8,7 +8,7 @@ Read the [full-game milestones](FULL_GAME.md) for release gates, boundaries and 
 
 ```sh
 python tools/roadmap.py ready
-python tools/roadmap.py show BWa-0120
+python tools/roadmap.py show BWa-0150
 python tools/roadmap.py check
 ```
 

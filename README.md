@@ -24,6 +24,17 @@ Seed `44` shows what happens when the witness speaks up before the accusation. T
 dotnet run --project tools/BrilliantWorld.SimLab -- --region 42
 ```
 
+For the smithy and shipment proof, compare the baseline and matched shortages:
+
+```sh
+dotnet run --project tools/BrilliantWorld.SimLab -- --production 42
+dotnet run --project tools/BrilliantWorld.SimLab -- --production 42 missing-fuel
+dotnet run --project tools/BrilliantWorld.SimLab -- --production 42 tin-shipment
+dotnet run --project tools/BrilliantWorld.SimLab -- --production 42 closed-tin-route
+```
+
+Use `missing-tin` to leave tin at its worksite. The closed-route run retains the dispatched tin in transit.
+
 ## Godot client
 
 Use [Godot 4.7.2 .NET](https://godotengine.org/download/archive/4.7.2-stable/) and the .NET 10 SDK. Open `src/BrilliantWorld.Godot/project.godot` and press F5. The engine-independent simulation is shared with the terminal.

@@ -24,6 +24,21 @@ public sealed partial class CommodityStocks
         long batches, out ResourceExtraction? extraction)
     {
         extraction = null;
+        return !HasPendingShift(actor) && TryExtractAtCommit(actor, depositId, destination, batches, out extraction);
+    }
+
+    internal bool TryExtractScheduled(EconomicCohorts owner, PendingEconomicShift shift, EntityId depositId,
+        StockAccount destination, long batches, out ResourceExtraction? extraction)
+    {
+        extraction = null;
+        return _world.Tick >= shift.ReadyAt && OwnedShift(owner, shift.Lead) == shift
+            && TryExtractAtCommit(shift.Lead, depositId, destination, batches, out extraction);
+    }
+
+    private bool TryExtractAtCommit(EntityId actor, EntityId depositId, StockAccount destination,
+        long batches, out ResourceExtraction? extraction)
+    {
+        extraction = null;
         return _actors.Contains(actor) && _deposits.TryGetValue(depositId, out ResourceDeposit deposit)
             && _world.Actor(actor).Place == deposit.Location
             && ApplyExtraction(actor, _world.Tick, deposit, destination, batches, out extraction);
@@ -54,6 +69,7 @@ public sealed partial class CommodityStocks
         long remaining = _reserves[deposit.Id];
         if (batches <= 0 || batches > remaining / deposit.DrawPerBatch
             || destination.Location != deposit.Location || !_accounts.Contains(destination)
+            || IsTransitAccount(destination)
             || (_extractions.Count > 0 && tick < _extractions[^1].Tick))
             return false;
 
@@ -85,7 +101,7 @@ public sealed partial class CommodityStocks
             throw new InvalidDataException($"Invalid extraction at sequence {recorded.Sequence}.");
     }
 
-    private EntityId PlaceAt(WorldModelState state, EntityId actor, long tick)
+    internal EntityId PlaceAt(WorldModelState state, EntityId actor, long tick)
     {
         EntityId place = _world.Actor(actor).Place;
         for (int index = state.Traces.Length - 1; index >= 0 && state.Traces[index].Event.Tick > tick; index--)

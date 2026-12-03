@@ -207,7 +207,7 @@
   {
     "id": "BWa-0120",
     "title": "Production chains and demand",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0110"
     ],
@@ -217,12 +217,16 @@
     "sources": [
       "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
     ],
-    "legacy": "S06"
+    "legacy": "S06",
+    "evidence": [
+      "CommodityProductionSpecs and RegionalProductionSpecs prove atomic production, recorded repair/heating sinks, exact accounting and deterministic replay with old-stock compatibility. SimLab production seed 42 produces 3 bronze in baseline and zero when tin or fuel is missing.",
+      "Docs/decisions/0005-stock-production-and-shipments.md records the authority boundaries."
+    ]
   },
   {
     "id": "BWa-0130",
     "title": "Economic resolution transitions",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0120"
     ],
@@ -232,12 +236,16 @@
     "sources": [
       "../SIMULATION_LOD.md"
     ],
-    "legacy": "S07"
+    "legacy": "S07",
+    "evidence": [
+      "EconomicResolutionSpecs compares paired midshift E1/E2/E3 runs. Population, capability, due time, unique tool custody, exact stock output and waste match the control; restored shifts and ordinary/direct extraction cannot write twice. Wages and experience are outside the fixture.",
+      "Docs/decisions/0005-stock-production-and-shipments.md records the authority boundaries."
+    ]
   },
   {
     "id": "BWa-0140",
     "title": "Trade and shipments",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0080",
       "BWa-0120",
@@ -249,7 +257,11 @@
     "sources": [
       "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
     ],
-    "legacy": "S08"
+    "legacy": "S08",
+    "evidence": [
+      "RegionalShipmentSpecs and RegionalProductionSpecs verify protected escrow, timed arrival, closure/reopen, loss, full-destination safety and the downstream bronze impact. Stock and escrow protection restore, while active route bookings remain an in-memory fixture. SimLab seed 42 replays open and closed routes.",
+      "Docs/decisions/0005-stock-production-and-shipments.md records the authority boundaries."
+    ]
   },
   {
     "id": "BWa-0150",
