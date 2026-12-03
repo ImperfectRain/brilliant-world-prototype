@@ -1,19 +1,19 @@
 # Development state
 
-## First playable fixture
+## Playable and headless proofs
 
-The Missing Seal is an early test of phases A–C and a simplified resolution from [the thesis prototype](THESIS_PROTOTYPE.md). The town can bar Daro while the player investigates, and documentary evidence can change the warden's belief. The fixture starts with an explicit transfer, observation, trace, accusation and initial belief. Three seeded starting configurations swap the witness or carrier. The investigation path itself is fixed and remains a fixture.
+New Missing Seal games start from a deterministic sequence of NPC movement, transfer, observation and speech. Usually the warden hears Orrin blame Daro, and the player can investigate or let the town act. On seeds such as 44, testimony reaches Orrin and the warden early enough to avoid a case. Seed 42 exercises the investigation. The terminal and Godot use the same Core projection. Version-one snapshots and replays still load. SimLab keeps last-good backup recovery.
 
-The fixture now has versioned snapshots alongside its original input replay. SimLab supports explicit disk slots and last-good recovery. Run with `--slot case.json` and enter `s` to save. The Core also has a separate small regional model for shared actor actions, truthful or false local claims, routes, settlement stock, and extraction. Its automated proofs exercise the simulation directly. The Godot case still opens with the original fixture.
+The seeded regional fixture now contains forestry, copper and tin settlements. Each cohort moves via real routes and works through the same stock ledger as the regional world. Use `dotnet run --project tools/BrilliantWorld.SimLab -- --region 42` to inspect output, reserves and waste. The regional fixture and the investigation are separate scenarios built on shared Core types.
 
-Local verification covers three starting configurations across 12 seeds, deterministic replay continuation, evidence privacy, rejected actions, both terminal outcomes, and the Windows launcher. [GitHub Actions run 46953705564](https://github.com/ImperfectRain/brilliant-world-prototype/actions/runs/46953705564) passed core checks and built and exercised the graphical client under Godot 4.7.2 .NET headless. A visible desktop playtest remains pending.
+See the [agentic roadmap](roadmap/README.md) for completed work and evidence and the [full-game roadmap](roadmap/FULL_GAME.md) for gates and release scope. [Decision 0004](decisions/0004-generated-opening-and-regional-supply.md) records the shared interfaces.
 
-## Carry work between sessions
+## Next integration agenda
 
-Use the [agentic roadmap](roadmap/README.md) for task status, dependencies and acceptance evidence. The [full-game roadmap](roadmap/FULL_GAME.md) defines the proposed release boundary and milestone gates. Use this handoff for the next practical step. Put stable cross-system decisions in `Docs/decisions/` and find detailed ownership through the [project document map](PROJECT_DOCUMENT_MAP.md).
+1. **BWa-0120, production and demand.** Convert timber, copper and tin into fuel and bronze in the existing ledger. Define an atomic input/output/waste operation with a replay record. Add a paired missing-tin or missing-fuel run before building the trade layer.
+2. **BWb-0020, visible playtest.** Compare seeds 42 and 44 with a fresh desktop player. Ask what was firsthand, what was a claim, and where evidence came from. Record the observed comprehension and any UI blockers.
+3. **BWa-0130 then BWa-0140, economic fidelity and trade.** Use the production ledger directly. Once stocks and labor conserve across resolution changes, move a real shortage along a route and trace its effects.
+4. **BWa-0340 and BWa-0350, shared evidence and NPC choices.** The playable probe clears one prerequisite for the larger case. The embodied action-time and NPC decision gates come first. The next case integration should bind investigators to real settlement IDs and make documentary evidence a world interaction.
+5. **BWb-0060 and BWb-0070, realized hamlet and ruin.** Regional genesis supplies stable place anchors. The hamlet still awaits institutional access and embodied actions; the ruin awaits embodied actions. Use the generated region instead of introducing another terrain or identity model.
 
-- **BWa-0020** is complete. The fixture uses world-scoped actor, place, item and event IDs. Version-one replay remains readable.
-- **BWa-0030** through **BWa-0100** are verified through the Release specs, including deterministic clock/RNG, typed events, snapshots, shared actions, regional routing, and extraction. Actor-specific knowledge (**BWa-0160**), timing, the content catalog and recoverable SimLab slots also passed. See the individual roadmap cards for evidence and limits.
-- Next playable proof: **BWb-0040**, use actual NPC action and knowledge differences to generate the investigation opening. The core economic dependency is **BWa-0110**, bounded worker cohorts drawing on real deposits and stock.
-- Implementation contracts for generated places, player and NPC actions, UI, saves, and crafting are linked from the roadmap. The associated foundation cards define the first fixtures and their blockers.
-- **BWb-0020** can run independently. Ask what the player knew firsthand, who passed on the accusation, and which decision changed the result.
+For parallel work, agree on the owning world/ledger interfaces before changing writers. Cross-lane proof belongs in the main specs runner and should drive the same public calls as the client or SimLab.

@@ -5,8 +5,6 @@ namespace BrilliantWorld.Core;
 
 public sealed partial class Accusation
 {
-    private const int SnapshotVersion = 1;
-
     public string SaveSnapshot() => JsonSerializer.Serialize(CaptureSnapshot());
 
     public static Accusation LoadSnapshot(string json)
@@ -22,12 +20,12 @@ public sealed partial class Accusation
             throw new InvalidDataException("Snapshot JSON is invalid.", error);
         }
 
-        if (snapshot.Version != SnapshotVersion || snapshot.Inputs is null
+        if (!IsKnownVersion(snapshot.Version) || snapshot.Inputs is null
             || snapshot.Events is null || snapshot.Journal is null
             || snapshot.Inputs.Length > LastTurn)
             throw new InvalidDataException("Unsupported or invalid snapshot header.");
 
-        return new Accusation(snapshot.Seed, snapshot);
+        return new Accusation(snapshot.Seed, snapshot.Version, snapshot);
     }
 
     public string? FirstDivergence(Accusation other)
@@ -37,14 +35,14 @@ public sealed partial class Accusation
     }
 
     private FixtureSnapshot CaptureSnapshot() => new(
-        SnapshotVersion, _seed, World, _clock.Capture(), _response, _verifiedId,
+        _version, _seed, World, _clock.Capture(), _response, _verifiedId,
         _inputs.ToArray(), _events.ToArray(), _journal.ToArray());
 
     private void ValidateSnapshot(FixtureSnapshot snapshot)
     {
         // The bounded fixture has an inexpensive replay oracle. The restored instance takes its state
         // from the snapshot after validation. Unbounded world snapshots validate their own invariants.
-        var expected = new Accusation(_seed);
+        var expected = new Accusation(_seed, _version, null);
         foreach (PlayerAction action in snapshot.Inputs)
             if (!expected.TryAct(action))
                 throw new InvalidDataException($"Snapshot has an invalid input at action {expected.Turn + 1}.");
@@ -55,7 +53,7 @@ public sealed partial class Accusation
 
     private static string? FirstDivergence(FixtureSnapshot expected, FixtureSnapshot actual)
     {
-        if (expected.World != actual.World || expected.Seed != actual.Seed)
+        if (expected.Version != actual.Version || expected.World != actual.World || expected.Seed != actual.Seed)
             return "world identity or seed differs.";
         return FirstDifference(expected.Inputs, actual.Inputs, "input")
             ?? FirstDifference(expected.Events, actual.Events, "event")

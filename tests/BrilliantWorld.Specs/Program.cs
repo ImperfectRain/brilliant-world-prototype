@@ -13,12 +13,15 @@ LocalTimingSpecs.Run();
 WorldKnowledgeSpecs.Run();
 CatalogSpecs.Run();
 ResourceExtractionSpecs.Run();
+MissingSealOpeningSpecs.Run();
+RegionalGenesisSpecs.Run();
+EconomicCohortSpecs.Run();
 var signatures = new HashSet<string>();
 var worlds = new HashSet<WorldId>();
 for (uint seed = 0; seed < 12; ++seed)
 {
-    var town = new Accusation(seed);
-    var independent = new Accusation(seed);
+    var town = LegacyFixture(seed);
+    var independent = LegacyFixture(seed);
     Check(worlds.Add(town.World), "Different fixture seeds share a world namespace.");
     var entities = town.InspectEntities().ToDictionary(entity => entity.Id);
     Check(entities.Values.SequenceEqual(independent.InspectEntities()), "Fresh runs changed entity IDs.");
@@ -91,7 +94,57 @@ RejectSnapshot("""{"Version":1}""", "invalid");
 Check(unattended.Finished && unattended.Turn == 6, "A rejected snapshot mutated the active instance.");
 Check(unattended.FirstDivergence(new Accusation(42))?.Contains("input 1") == true,
     "Divergence did not identify the first differing input.");
-Console.WriteLine("Specification checks passed across 12 seeds.");
+foreach (uint seed in Enumerable.Range(0, 15).Select(seed => (uint)seed))
+{
+    var testCase = new Accusation(seed);
+    var opening = testCase.InspectEvents();
+    Check(opening.Any(evt => evt.Kind == WorldEventKind.ItemTransferred)
+        && opening.Any(evt => evt.Kind == WorldEventKind.Observation)
+        && opening.Any(evt => evt.Kind == WorldEventKind.Claim), "Generated opening lacks authoritative action traces.");
+    Check(testCase.FirstDivergence(Accusation.LoadReplay(testCase.SaveReplay())) is null,
+        "Independent replay disagrees on the no-player opening.");
+    if (seed % 5 == 4)
+    {
+        Check(testCase.View().Response == TownResponse.HandoffConfirmed && testCase.Finished,
+            "Supported information failed to prevent the allegation.");
+    }
+    else
+    {
+        Check(testCase.View().Journal.Length == 0, "Opening exposed the actual handoff before an inquiry.");
+        Act(testCase, PlayerAction.AskWarden);
+        Check(testCase.View().Journal.Length == 2
+            && testCase.View().Journal.All(entry => !entry.Statement.Contains("hand the seal")),
+            "The warden exposed firsthand information before the player asked the witness.");
+        Act(testCase, PlayerAction.AskWitness);
+        Check(testCase.View().Journal.Last().Strength == "Firsthand", "Missing witnessed handoff.");
+        Act(testCase, PlayerAction.InspectLedger);
+        var fromSlot = Accusation.LoadSnapshot(testCase.SaveSnapshot());
+        var fromReplay = Accusation.LoadReplay(testCase.SaveReplay());
+        Act(testCase, PlayerAction.PresentEvidence);
+        Act(fromSlot, PlayerAction.PresentEvidence);
+        Act(fromReplay, PlayerAction.PresentEvidence);
+        Check(testCase.View().Response == TownResponse.DaroCleared, "Evidence failed to resolve a generated case.");
+        Check(testCase.FirstDivergence(fromSlot) is null && testCase.FirstDivergence(fromReplay) is null,
+            "Generated case diverged after snapshot/replay continuation.");
+    }
+
+    var earlierEvents = new HashSet<EventId>();
+    long tick = 0;
+    foreach (WorldEvent evt in testCase.InspectEvents())
+    {
+        Check(evt.Tick >= tick && (evt.Cause is null || earlierEvents.Contains(evt.Cause.Value)) && earlierEvents.Add(evt.Id),
+            "NPC prelude and investigation have inconsistent clocks or causes.");
+        tick = evt.Tick;
+    }
+}
+var legacySaved = LegacyFixture(42);
+Act(legacySaved, PlayerAction.AskWarden);
+Check(legacySaved.FirstDivergence(Accusation.LoadSnapshot(legacySaved.SaveSnapshot())) is null,
+    "Version-one snapshot stopped loading.");
+Console.WriteLine("Specifications passed, including 12 legacy seeds and 15 generated seeds.");
+
+static Accusation LegacyFixture(uint seed) =>
+    Accusation.LoadReplay(System.Text.Json.JsonSerializer.Serialize(new ReplayFile(1, seed, [])));
 
 static void RejectReplay(string json)
 {

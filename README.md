@@ -1,6 +1,6 @@
 # Brilliant World
 
-**The Missing Seal** is the first playable fixture. A ferry worker is accused of stealing a seal. Follow the rumor, check the evidence, and decide whether to intervene. Time passes as you act.
+**The Missing Seal** is the first playable fixture. NPC actions and what witnesses tell each other determine whether a ferry worker is accused. Follow the rumor, check the evidence, and decide whether to intervene. Time passes as you act.
 
 ## Play
 
@@ -17,6 +17,12 @@ dotnet run --project tools/BrilliantWorld.SimLab -- 42 --slot case.json
 ```
 
 Enter `s` to save. Relaunch with the same slot to continue. If the backup was recovered, enter `s <new-path>` to save the recovered case separately.
+
+Seed `44` shows what happens when the witness speaks up before the accusation. To run the independent three-town supply scenario:
+
+```sh
+dotnet run --project tools/BrilliantWorld.SimLab -- --region 42
+```
 
 ## Godot client
 

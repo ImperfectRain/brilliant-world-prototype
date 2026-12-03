@@ -58,6 +58,7 @@ public sealed partial class CommodityStocks
     }
 
     public WorldId World { get; }
+    internal bool IsBoundTo(WorldModel world) => ReferenceEquals(_world, world);
     public IReadOnlyList<CommodityTransfer> Transfers => _transfers.AsReadOnly();
 
     public static CommodityStocks Create(

@@ -5,6 +5,7 @@ public partial class Main : Control
 {
     private Accusation _town = new(42);
     private uint _seed = 42;
+    private Label _premise = null!;
     private Label _status = null!;
     private RichTextLabel _journal = null!;
     private VBoxContainer _actions = null!;
@@ -25,7 +26,8 @@ public partial class Main : Control
         var title = new Label { Text = "The Missing Seal" };
         title.AddThemeFontSizeOverride("font_size", 42);
         page.AddChild(title);
-        page.AddChild(new Label { Text = "A seal is missing from Mara's storehouse. You have six hours to investigate." });
+        _premise = new Label();
+        page.AddChild(_premise);
         _status = new Label();
         _status.AddThemeColorOverride("font_color", new Color("#e1b980"));
         page.AddChild(_status);
@@ -44,13 +46,8 @@ public partial class Main : Control
     private void Refresh()
     {
         PlayerView view = _town.View();
-        string response = view.Response switch
-        {
-            TownResponse.DaroCleared => "Daro is cleared.",
-            TownResponse.DaroBarred => "Daro is barred from the ferry.",
-            _ => "The warden is considering the accusation."
-        };
-        _status.Text = $"Hour {view.Turn} / {Accusation.LastTurn}   •   {response}";
+        _premise.Text = view.Premise;
+        _status.Text = $"Hour {view.Turn} / {Accusation.LastTurn} | {view.Status}";
         _journal.Clear();
         if (view.Journal.Length == 0)
             _journal.AddText("You have collected no leads.");
@@ -98,10 +95,14 @@ public partial class Main : Control
             button.EmitSignal(BaseButton.SignalName.Pressed);
         }
         bool cleared = _town.Finished && _status.Text.EndsWith("Daro is cleared.", System.StringComparison.Ordinal);
-        if (cleared)
+        _town = new Accusation(44);
+        Refresh();
+        bool resolvedBeforeAccusation = _status.Text.Contains("No accusation was filed.")
+            && _town.View().Choices.Length == 0;
+        if (cleared && resolvedBeforeAccusation)
             GD.Print("Godot playtest passed.");
         else
             GD.PushError("The graphical client did not present the cleared outcome.");
-        GetTree().Quit(cleared ? 0 : 1);
+        GetTree().Quit(cleared && resolvedBeforeAccusation ? 0 : 1);
     }
 }

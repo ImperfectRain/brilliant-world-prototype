@@ -188,7 +188,7 @@
   {
     "id": "BWa-0110",
     "title": "Economic cohorts",
-    "status": "planned",
+    "status": "done",
     "depends_on": [
       "BWa-0100"
     ],
@@ -198,7 +198,11 @@
     "sources": [
       "../ECONOMY_AND_RESOURCE_CIRCULATION.md"
     ],
-    "legacy": "S05"
+    "legacy": "S05",
+    "evidence": [
+      "EconomicCohortSpecs.Run verifies the actual generated settlements produce through shared tools/custody, labor, route, reserve and stock rules. Invalid shifts have no output. Repeat shifts at the same tick are prevented across restore. SimLab --region 42 reproduces local timber, copper and tin output.",
+      "Docs/decisions/0004-generated-opening-and-regional-supply.md records the integration boundaries."
+    ]
   },
   {
     "id": "BWa-0120",

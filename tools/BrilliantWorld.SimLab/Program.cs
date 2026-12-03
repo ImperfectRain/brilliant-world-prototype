@@ -1,6 +1,15 @@
 using BrilliantWorld.Core;
 using BrilliantWorld.SimLab;
 
+if (args.Length > 0 && args[0] == "--region")
+{
+    if (args.Length == 2 && ulong.TryParse(args[1], out ulong regionSeed))
+        return RegionalProbe.Run(regionSeed);
+
+    Console.Error.WriteLine("Usage: BrilliantWorld.SimLab --region <seed>");
+    return 2;
+}
+
 int slotOption = Array.IndexOf(args, "--slot");
 int seedArgs = slotOption < 0 ? args.Length : slotOption;
 uint seed = 42;
@@ -38,12 +47,12 @@ if (slotOption >= 0)
     }
 }
 Console.WriteLine("THE MISSING SEAL");
-Console.WriteLine("A seal is missing from Mara's storehouse. You have six hours to investigate.");
+Console.WriteLine(town.View().Premise);
 while (true)
 {
     PlayerView view = town.View();
     Console.WriteLine();
-    Console.WriteLine($"Hour {view.Turn}/{Accusation.LastTurn} | {Status(view.Response)}");
+    Console.WriteLine($"Hour {view.Turn}/{Accusation.LastTurn} | {view.Status}");
     foreach (JournalEntry entry in view.Journal)
         Console.WriteLine($"  {entry.Statement} [{entry.Source}; {entry.Strength}]");
     if (town.Finished && slot is null)
@@ -94,11 +103,3 @@ while (true)
     if (!int.TryParse(response, out int number) || !town.TryAct((PlayerAction)number))
         Console.WriteLine("Choose one of the listed actions.");
 }
-
-static string Status(TownResponse response) => response switch
-{
-    TownResponse.Investigating => "The warden is considering the accusation.",
-    TownResponse.DaroBarred => "Daro is barred from the ferry.",
-    TownResponse.DaroCleared => "Daro is cleared.",
-    _ => throw new ArgumentOutOfRangeException(nameof(response))
-};

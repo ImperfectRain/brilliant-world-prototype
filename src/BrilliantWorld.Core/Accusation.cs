@@ -3,18 +3,22 @@ using System.Text.Json;
 namespace BrilliantWorld.Core;
 
 public enum PlayerAction { AskWarden = 1, AskWitness, InspectLedger, PresentEvidence, Wait }
-public enum TownResponse { Investigating, DaroBarred, DaroCleared }
+public enum TownResponse { Investigating, DaroBarred, DaroCleared, HandoffConfirmed }
 public sealed record Choice(PlayerAction Action, string Label);
 public sealed record JournalEntry(string Statement, string Source, string Strength);
-public sealed record PlayerView(int Turn, TownResponse Response, Choice[] Choices, JournalEntry[] Journal);
+public sealed record PlayerView(int Turn, TownResponse Response, Choice[] Choices, JournalEntry[] Journal,
+    string Premise, string Status);
 public sealed record ReplayFile(int Version, uint Seed, PlayerAction[] Actions);
 
 /// <summary>A bounded fixture for the action, observation, claim and consequence pipeline.</summary>
 public sealed partial class Accusation
 {
     public const int LastTurn = 6;
-    private const int ReplayVersion = 1;
+    private const int LegacyVersion = 1;
+    private const int GeneratedVersion = 2;
     private readonly uint _seed;
+    private readonly int _version;
+    private readonly long _openingTicks;
     private readonly IdentifiedEntity _carrier;
     private readonly IdentifiedEntity _witness;
     private readonly IdentifiedEntity[] _entities;
@@ -25,19 +29,21 @@ public sealed partial class Accusation
     private readonly EventId _claimId;
     private readonly EventId _observationId;
     private readonly EventId _ledgerId;
+    private readonly EventId _witnessLeadId;
     private readonly EventId _wardenBeliefId;
     private EventId? _verifiedId;
     private TownResponse _response;
 
-    public Accusation(uint seed) : this(seed, null)
+    public Accusation(uint seed) : this(seed, GeneratedVersion, null)
     {
     }
 
-    private Accusation(uint seed, FixtureSnapshot? snapshot)
+    private Accusation(uint seed, int version, FixtureSnapshot? snapshot)
     {
         _seed = seed;
-        _clock = snapshot is null ? new SimulationClock() : SimulationClock.Restore(snapshot.Clock);
-        World = new WorldId(new Guid(unchecked((int)seed), 0x4257, 1, 0x4d, 0x53, 0, 0, 0, 0, 0, 1));
+        _version = version;
+        _clock = new SimulationClock();
+        World = new WorldId(new Guid(unchecked((int)seed), 0x4257, 1, 0x4d, 0x53, 0, 0, 0, 0, 0, (byte)version));
         // The fixture uses fixed slots. Variant selection must never renumber the cast.
         _entities =
         [
@@ -61,36 +67,62 @@ public sealed partial class Accusation
             1 => (Find(Slot.Iven), Find(Slot.Toma)),
             _ => (Find(Slot.Nera), Find(Slot.Sela))
         };
+        if (version == LegacyVersion)
+        {
+            EventId transfer = Record(WorldEventKind.Transfer, _carrier, "Mara's seal moved from the storehouse to the ferry chest.",
+                subject: Find(Slot.Seal).Id, location: Find(Slot.Storehouse).Id);
+            _observationId = Record(WorldEventKind.Observation, _witness, $"Saw {_carrier.Name} carry a wrapped bundle toward the ferry.",
+                transfer, location: Find(Slot.Storehouse).Id);
+            _witnessLeadId = _observationId;
+            _ledgerId = Record(WorldEventKind.Trace, Find(Slot.Clerk), $"A seal deposit was signed by {_carrier.Name}.", transfer,
+                Find(Slot.Seal).Id, Find(Slot.Ferry).Id);
+            _claimId = Record(WorldEventKind.Claim, Find(Slot.Orrin), "Claims that Daro took the seal; Orrin is owed money by Daro.",
+                subject: Find(Slot.Daro).Id);
+            _wardenBeliefId = Record(WorldEventKind.Belief, Find(Slot.Warden), "Treats Orrin's accusation as credible.", _claimId);
+        }
+        else
+        {
+            MissingSealOpening opening = MissingSealOpening.Generate(seed, World, witnessBriefsOrrin: seed % 5 == 4);
+            _carrier = Resolve(opening.Carrier);
+            _witness = Resolve(opening.Witness);
+            _openingTicks = opening.State.Clock.Tick;
+            foreach (WorldActionTrace trace in opening.State.Traces)
+                _events.Add(new(trace.Event, $"Opening: {trace.Event.Kind}."));
+            _observationId = opening.Observation.Id;
+            _claimId = opening.Claim.Id;
+            _ledgerId = Record(WorldEventKind.Trace, Find(Slot.Clerk), $"Ferry check-in records delivery by {_carrier.Name}.",
+                opening.Transfer.Id, Find(Slot.Seal).Id, Find(Slot.Ferry).Id);
+            _witnessLeadId = Record(WorldEventKind.Trace, Find(Slot.Clerk), $"Ferry roster lists {_witness.Name} on duty.",
+                subject: _witness.Id, location: Find(Slot.Ferry).Id);
+            bool accusation = opening.AllegedHolder == Find(Slot.Daro).Id;
+            _wardenBeliefId = Record(WorldEventKind.Belief, Find(Slot.Warden),
+                accusation ? "Treats Orrin's accusation as credible." : "Recognizes a routine handoff.", _claimId);
+            if (!accusation)
+            {
+                _response = TownResponse.HandoffConfirmed;
+                Learn("The ferry clerk received Mara's seal. There is no case to pursue.", "Public notice",
+                    "Public decision", _wardenBeliefId);
+            }
+        }
+
         if (snapshot is not null)
         {
             ValidateSnapshot(snapshot);
+            _clock = SimulationClock.Restore(snapshot.Clock);
             _inputs.AddRange(snapshot.Inputs);
+            _events.Clear();
             _events.AddRange(snapshot.Events);
+            _journal.Clear();
             _journal.AddRange(snapshot.Journal);
-            _claimId = _events[3].Header.Id;
-            _observationId = _events[1].Header.Id;
-            _ledgerId = _events[2].Header.Id;
-            _wardenBeliefId = _events[4].Header.Id;
             _verifiedId = snapshot.Verified;
             _response = snapshot.Response;
-            return;
         }
-
-        EventId transfer = Record(WorldEventKind.Transfer, _carrier, "Mara's seal moved from the storehouse to the ferry chest.",
-            subject: Find(Slot.Seal).Id, location: Find(Slot.Storehouse).Id);
-        _observationId = Record(WorldEventKind.Observation, _witness, $"Saw {_carrier.Name} carry a wrapped bundle toward the ferry.",
-            transfer, location: Find(Slot.Storehouse).Id);
-        _ledgerId = Record(WorldEventKind.Trace, Find(Slot.Clerk), $"A seal deposit was signed by {_carrier.Name}.", transfer,
-            Find(Slot.Seal).Id, Find(Slot.Ferry).Id);
-        _claimId = Record(WorldEventKind.Claim, Find(Slot.Orrin), "Claims that Daro took the seal; Orrin is owed money by Daro.",
-            subject: Find(Slot.Daro).Id);
-        _wardenBeliefId = Record(WorldEventKind.Belief, Find(Slot.Warden), "Treats Orrin's accusation as credible.", _claimId);
     }
 
     public WorldId World { get; }
 
     public int Turn => checked((int)_clock.Tick);
-    public bool Finished => Turn == LastTurn || _response == TownResponse.DaroCleared;
+    public bool Finished => Turn == LastTurn || _response is TownResponse.DaroCleared or TownResponse.HandoffConfirmed;
 
     // Debug inspection is for SimLab. Player clients consume View() only.
     public IReadOnlyList<IdentifiedEntity> InspectEntities() => Array.AsReadOnly(_entities);
@@ -102,7 +134,17 @@ public sealed partial class Accusation
             .Where(CanPerform)
             .Select(action => new Choice(action, Label(action)))
             .ToArray();
-        return new(Turn, _response, choices, _journal.ToArray());
+        string premise = _response == TownResponse.HandoffConfirmed
+            ? "Word reached the warden before an accusation took hold."
+            : "A seal is missing from Mara's storehouse. You have six hours to investigate.";
+        string status = _response switch
+        {
+            TownResponse.DaroCleared => "Daro is cleared.",
+            TownResponse.DaroBarred => "Daro is barred from the ferry.",
+            TownResponse.HandoffConfirmed => "The handoff is confirmed. No accusation was filed.",
+            _ => "The warden is considering the accusation."
+        };
+        return new(Turn, _response, choices, _journal.ToArray(), premise, status);
     }
 
     public bool TryAct(PlayerAction action)
@@ -116,20 +158,35 @@ public sealed partial class Accusation
         switch (action)
         {
             case PlayerAction.AskWarden:
-                Learn("Daro took Mara's seal.", "Warden, repeating Orrin", "Unverified allegation", _claimId);
-                Learn($"{_witness.Name} was near the storehouse that morning.", "Warden", "Witness lead", _observationId);
+                string allegation = _version == LegacyVersion
+                    ? "Daro took Mara's seal."
+                    : "Orrin says Mara's seal ended up with Daro.";
+                Learn(allegation, "Warden, repeating Orrin", "Unverified allegation", _claimId);
+                string lead = _version == LegacyVersion
+                    ? $"{_witness.Name} was near the storehouse that morning."
+                    : $"{_witness.Name} was on duty at the ferry.";
+                Learn(lead, "Warden", "Witness lead", _witnessLeadId);
                 break;
             case PlayerAction.AskWitness:
-                Learn($"Saw {_carrier.Name} carry a wrapped bundle toward the ferry.", _witness.Name,
-                    "Firsthand, contents unknown", _observationId);
+                string sighting = _version == LegacyVersion
+                    ? $"Saw {_carrier.Name} carry a wrapped bundle toward the ferry."
+                    : $"Saw {_carrier.Name} hand the seal to the ferry clerk.";
+                Learn(sighting, _witness.Name,
+                    _version == LegacyVersion ? "Firsthand, contents unknown" : "Firsthand", _observationId);
                 break;
             case PlayerAction.InspectLedger:
-                Learn($"{_carrier.Name} signed a deposit for Mara's seal.", "Ferry ledger",
+                string entry = _version == LegacyVersion
+                    ? $"{_carrier.Name} signed a deposit for Mara's seal."
+                    : $"The clerk checked in Mara's seal after {_carrier.Name} delivered it.";
+                Learn(entry, "Ferry ledger",
                     "Documentary evidence", _ledgerId);
                 _verifiedId = _events[^1].Header.Id;
                 break;
             case PlayerAction.PresentEvidence:
-                EventId submission = Record(WorldEventKind.Submission, Find(Slot.Player), "Showed the warden the signed deposit.", _verifiedId);
+                string submissionText = _version == LegacyVersion
+                    ? "Showed the warden the signed deposit."
+                    : "Showed the warden the ferry check-in.";
+                EventId submission = Record(WorldEventKind.Submission, Find(Slot.Player), submissionText, _verifiedId);
                 Record(WorldEventKind.Belief, Find(Slot.Warden), "Withdraws belief in the accusation after seeing the entry.", submission);
                 _response = TownResponse.DaroCleared;
                 Learn("Daro is cleared and can work at the ferry.", "Warden", "Public decision", _events[^1].Header.Id);
@@ -146,15 +203,15 @@ public sealed partial class Accusation
         return true;
     }
 
-    public string SaveReplay() => JsonSerializer.Serialize(new ReplayFile(ReplayVersion, _seed, _inputs.ToArray()));
+    public string SaveReplay() => JsonSerializer.Serialize(new ReplayFile(_version, _seed, _inputs.ToArray()));
 
     public static Accusation LoadReplay(string json)
     {
         ReplayFile replay = JsonSerializer.Deserialize<ReplayFile>(json)
             ?? throw new InvalidDataException("Replay is empty.");
-        if (replay.Version != ReplayVersion || replay.Actions is null || replay.Actions.Length > LastTurn)
+        if (!IsKnownVersion(replay.Version) || replay.Actions is null || replay.Actions.Length > LastTurn)
             throw new InvalidDataException("Unsupported or invalid replay.");
-        var scenario = new Accusation(replay.Seed);
+        var scenario = new Accusation(replay.Seed, replay.Version, null);
         foreach (PlayerAction action in replay.Actions)
             if (!scenario.TryAct(action))
                 throw new InvalidDataException($"Invalid replay action at turn {scenario.Turn + 1}.");
@@ -181,16 +238,20 @@ public sealed partial class Accusation
         EntityId? subject = null, EntityId? location = null)
     {
         var id = new EventId(World, _events.Count + 1);
-        _events.Add(new(new(id, _clock.Tick, kind, actor.Id, cause, subject, location), detail));
+        _events.Add(new(new(id, _openingTicks + _clock.Tick, kind, actor.Id, cause, subject, location), detail));
         return id;
     }
 
     private IdentifiedEntity Entity(Slot slot, EntityKind kind, string name) =>
         new(new EntityId(World, (int)slot), kind, name);
 
-    private IdentifiedEntity Find(Slot slot) =>
-        Array.Find(_entities, entity => entity.Id.LocalId == (int)slot)
-        ?? throw new InvalidOperationException($"Missing fixture entity {slot}.");
+    private static bool IsKnownVersion(int version) => version is LegacyVersion or GeneratedVersion;
+
+    private IdentifiedEntity Find(Slot slot) => Resolve(new EntityId(World, (int)slot));
+
+    private IdentifiedEntity Resolve(EntityId id) =>
+        Array.Find(_entities, entity => entity.Id == id)
+        ?? throw new InvalidOperationException($"Missing fixture entity {id}.");
 
     private enum Slot
     {
@@ -201,9 +262,10 @@ public sealed partial class Accusation
     private string Label(PlayerAction action) => action switch
     {
         PlayerAction.AskWarden => "Ask the warden why Daro is under suspicion",
-        PlayerAction.AskWitness => $"Ask {_witness.Name} what they saw at the storehouse",
+        PlayerAction.AskWitness => $"Ask {_witness.Name} what they saw at the {(_version == LegacyVersion ? "storehouse" : "ferry")}",
         PlayerAction.InspectLedger => "Follow the witness's lead and inspect the ferry ledger",
-        PlayerAction.PresentEvidence => "Show the signed entry to the warden",
+        PlayerAction.PresentEvidence => _version == LegacyVersion
+            ? "Show the signed entry to the warden" : "Show the ferry entry to the warden",
         PlayerAction.Wait => "Let an hour pass",
         _ => throw new ArgumentOutOfRangeException(nameof(action))
     };
